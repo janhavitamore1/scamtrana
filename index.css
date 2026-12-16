@@ -1,0 +1,2407 @@
+/* ==========================================================================
+   ScamGuard — shared stylesheet
+   Plain CSS only. No frameworks, no JavaScript.
+   Linked from all six pages: index, detector, alerts, news, awareness, helpline.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design tokens
+   Palette is intentionally LIGHT, NEUTRAL and PROFESSIONAL — closer to a
+   fintech / legal / healthcare site than a "cybersecurity" theme.
+   Red / amber / green appear ONLY as small semantic risk indicators.
+   -------------------------------------------------------------------------- */
+@import url('accessibility.css');
+@import url('animations.css');
+
+   :root {
+  /* Neutrals */
+  --bg: #fafaf9;            /* page background — very light warm grey */
+  --surface: #ffffff;       /* cards, header, footer surfaces */
+  --surface-alt: #f5f5f4;   /* subtle alternating section background */
+  --text: #2b2b2b;          /* primary text — soft charcoal, never pure black */
+  --text-muted: #6b6b68;    /* secondary text */
+  --border: #e7e5e1;        /* hairline borders */
+
+  /* Single muted accent — soft slate blue */
+  --accent: #4f6d8c;
+  --accent-hover: #3f5a76;
+  --accent-soft: #eef2f6;   /* tinted accent wash for panels */
+
+  /* Semantic risk indicators — used ONLY for small badges/tags */
+  --risk-high-bg: #fdecec;
+  --risk-high-text: #b23b3b;
+  --risk-caution-bg: #fbf3e2;
+  --risk-caution-text: #a5741f;
+  --risk-safe-bg: #eaf5ee;
+  --risk-safe-text: #3f7a52;
+
+  /* Type */
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Sora", "Inter", system-ui, sans-serif;
+
+  /* Shape & rhythm */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(43, 43, 43, 0.04), 0 6px 20px rgba(43, 43, 43, 0.05);
+  --maxw: 1080px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base / reset
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Explicit background on the root element per project convention */
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; }
+h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 700; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+
+p { margin: 0 0 1rem; text-wrap: pretty; }
+
+a { color: var(--accent); }
+
+img { max-width: 100%; display: block; }
+
+/* Shared content width */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn--primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--border);
+}
+.btn--ghost:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* --------------------------------------------------------------------------
+   4. Header — CENTERED logo on top, centered nav row underneath.
+   Deliberately NOT the logo-left / nav-right SaaS pattern.
+   -------------------------------------------------------------------------- */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 1.25rem 1rem;
+  text-align: center;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 8px 24px;
+  position: relative;
+}
+
+/* Row 1: logo (left) + Login/Sign up + language + A11y buttons (right)
+   Row 2: navigation links, centred */
+.site-brand,
+.site-header__inner > a { order: 1; display: flex; align-items: center; }
+
+.site-logo {
+  height: 100px;   /* BIGGER LOGO — adjust size here (try 110–150px) */
+  width: auto;
+  display: block;
+}
+
+.header-actions {
+  order: 2;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+/* fallback for pages whose header HTML is not updated yet */
+.site-header__inner > #langSwitcher { order: 2; margin-left: auto; }
+.site-header__inner > #accessibilityBar { order: 2; }
+
+.site-nav { order: 3; flex: 1 1 100%; }
+
+/* Login / Sign up — highlighted buttons beside the language switcher */
+.header-auth { display: flex; align-items: center; gap: 0.5rem; }
+.header-auth a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.2rem;
+  border-radius: 999px;
+  border: 2px solid #159895;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease, transform .15s ease, box-shadow .2s ease;
+}
+.header-auth .btn-login { background: #fff; color: #159895; }
+.header-auth .btn-signup {
+  background: #159895;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(21,152,149,.30);
+}
+.header-auth .btn-login:hover,
+.header-auth .btn-login:focus-visible { background: #159895; color: #fff; }
+.header-auth .btn-signup:hover,
+.header-auth .btn-signup:focus-visible {
+  background: #0e7c7a;
+  border-color: #0e7c7a;
+  transform: translateY(-2px);
+}
+
+#langSwitcher { min-height: 40px; padding: 0 .6rem; border-radius: 8px; }
+
+/* Smaller dark-mode and font +/- buttons */
+#accessibilityBar,
+#accessibilityBar .scamtrana-a11y-bar { gap: 4px; padding: 2px 4px; }
+#accessibilityBar button {
+  min-height: 34px;
+  min-width: 34px;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+  border-radius: 6px;
+}
+
+body.scamtrana-high-contrast .header-auth a {
+  background: #ffd700 !important;
+  color: #000 !important;
+  border: 2px solid #fff !important;
+}
+
+@media (max-width: 700px) {
+  .site-logo { height: 90px; }
+  .header-actions { width: 100%; justify-content: space-between; }
+  .header-auth a { padding: 0 .85rem; font-size: .9rem; }
+}
+
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.5rem;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.site-nav a:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Active page indicator (set aria-current="page" on the current link) */
+.site-nav a[aria-current="page"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* --------------------------------------------------------------------------
+   5. Sections & layout helpers
+   -------------------------------------------------------------------------- */
+main { display: block; }
+
+.section {
+  padding-block: 3.5rem;
+}
+.section--alt {
+  background: var(--surface-alt);
+  border-block: 1px solid var(--border);
+}
+
+.section__lead {
+  max-width: 62ch;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 0.6rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. Hero (home)
+   -------------------------------------------------------------------------- */
+.hero {
+  background: var(--surface);
+  padding-block: 4rem;
+  border-bottom: 1px solid var(--border);
+}
+.hero__inner {
+  max-width: 1100px;
+}
+.hero p {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. Feature summary (home) — varied rhythm, not 6 identical cards
+   -------------------------------------------------------------------------- */
+.features {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.25rem;
+}
+.feature {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+.feature h3 { margin-bottom: 0.35rem; }
+.feature p { margin: 0; color: var(--text-muted); font-size: 0.97rem; }
+
+/* Rhythm: first item spans wide, others vary between 2 and 3 columns */
+.feature:nth-child(1) { grid-column: span 6; }
+.feature:nth-child(2) { grid-column: span 3; }
+.feature:nth-child(3) { grid-column: span 3; }
+.feature:nth-child(4) { grid-column: span 2; }
+.feature:nth-child(5) { grid-column: span 2; }
+.feature:nth-child(6) { grid-column: span 2; }
+
+/* "Why this matters" two-column split */
+.split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+.split__panel {
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+.split__panel ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--text-muted);
+}
+.split__panel li { margin-bottom: 0.5rem; }
+
+/* --------------------------------------------------------------------------
+   8. Risk badges — the ONLY place semantic colors appear
+   -------------------------------------------------------------------------- */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.badge--high { background: var(--risk-high-bg); color: var(--risk-high-text); }
+.badge--caution { background: var(--risk-caution-bg); color: var(--risk-caution-text); }
+.badge--safe { background: var(--risk-safe-bg); color: var(--risk-safe-text); }
+
+/* --------------------------------------------------------------------------
+   9. Alerts grid
+   -------------------------------------------------------------------------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+.alert-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.alert-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.alert-card__date {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.alert-card h3 { margin: 0; }
+.alert-card p { margin: 0; color: var(--text-muted); font-size: 0.97rem; }
+
+/* --------------------------------------------------------------------------
+   10. News — lead story + secondary list (different rhythm than alerts)
+   -------------------------------------------------------------------------- */
+.lead-story {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+.lead-story .eyebrow { margin-bottom: 0.5rem; }
+.lead-story h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.lead-story p { color: var(--text-muted); }
+
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.news-list li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.news-list h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: red;
+}
+.news-list time { font-size: 0.85rem; color: var(--text-muted); }
+.news-list p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+
+/* =========================================================
+   SCAMTRANA AWARENESS PAGE
+   ========================================================= */
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.awareness-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 90px 0 80px;
+
+    background:
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(87, 197, 182, 0.22),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #eefcfb 0%,
+            #ffffff 50%,
+            #f0faf9 100%
+        );
+}
+
+
+.awareness-hero__inner {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 60px;
+}
+
+
+.awareness-badge {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    padding: 8px 14px 8px 30px;
+
+    border-radius: 999px;
+
+    background: rgba(21, 152, 149, 0.1);
+
+    color: #137c79;
+
+    font-size: 0.78rem;
+    font-weight: 800;
+
+    letter-spacing: 0.08em;
+}
+
+
+/* Small CSS shield inside badge */
+
+.awareness-badge::before {
+    content: "";
+
+    position: absolute;
+
+    left: 12px;
+
+    width: 9px;
+    height: 11px;
+
+    background: #159895;
+
+    clip-path: polygon(
+        50% 0%,
+        92% 15%,
+        86% 62%,
+        50% 100%,
+        14% 62%,
+        8% 15%
+    );
+}
+
+
+.awareness-hero h1 {
+    margin: 20px 0;
+
+    max-width: 720px;
+
+    font-family: "Sora", sans-serif;
+
+    font-size: clamp(2.5rem, 6vw, 5rem);
+
+    line-height: 1.02;
+
+    letter-spacing: -0.05em;
+}
+
+
+.awareness-hero h1 span {
+    display: block;
+    color: #159895;
+}
+
+
+.awareness-hero__content > p {
+    max-width: 650px;
+
+    color: #5c6868;
+
+    font-size: 1.08rem;
+
+    line-height: 1.8;
+}
+
+
+.awareness-hero__buttons {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    margin-top: 30px;
+}
+
+
+.awareness-btn {
+    border: 0;
+
+    border-radius: 14px;
+
+    padding: 14px 22px;
+
+    font-family: inherit;
+
+    font-weight: 800;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.awareness-btn:hover {
+    transform: translateY(-3px);
+}
+
+
+.awareness-btn--primary {
+    background: #159895;
+
+    color: white;
+
+    box-shadow:
+        0 12px 30px rgba(21, 152, 149, 0.25);
+}
+
+
+.awareness-btn--secondary {
+    background: white;
+
+    color: #155e5c;
+
+    border: 1px solid #dce9e8;
+}
+
+
+/* =========================================================
+   HERO VISUAL
+========================================================= */
+
+.awareness-hero__visual {
+    position: relative;
+
+    min-height: 400px;
+
+    display: grid;
+    place-items: center;
+}
+
+
+/* Main CSS shield */
+
+.awareness-shield {
+    position: relative;
+
+    width: 230px;
+    height: 260px;
+
+    display: grid;
+    place-items: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #159895,
+            #57c5b6
+        );
+
+    clip-path: polygon(
+        50% 0%,
+        91% 15%,
+        85% 60%,
+        50% 100%,
+        15% 60%,
+        9% 15%
+    );
+
+    box-shadow:
+        0 30px 70px rgba(21, 152, 149, 0.28);
+
+    animation:
+        shieldFloat 4s ease-in-out infinite;
+}
+
+
+/* Inner shield highlight */
+
+.awareness-shield::before {
+    content: "";
+
+    position: absolute;
+
+    width: 170px;
+    height: 195px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.12),
+            rgba(255,255,255,0)
+        );
+
+    clip-path: polygon(
+        50% 0%,
+        90% 15%,
+        84% 59%,
+        50% 100%,
+        16% 59%,
+        10% 15%
+    );
+}
+
+
+/* CSS check mark */
+
+.shield-check {
+    position: relative;
+
+    width: 62px;
+    height: 34px;
+
+    border-left: 7px solid white;
+    border-bottom: 7px solid white;
+
+    transform:
+        rotate(-45deg)
+        translate(5px, -5px);
+
+    z-index: 2;
+}
+
+
+@keyframes shieldFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+}
+
+
+/* =========================================================
+   FLOATING TIPS
+========================================================= */
+
+.floating-tip {
+    position: absolute;
+
+    padding: 12px 16px 12px 38px;
+
+    background: white;
+
+    border: 1px solid #e2eeee;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.08);
+
+    font-size: 0.85rem;
+
+    font-weight: 700;
+
+    animation:
+        tipFloat 5s ease-in-out infinite;
+}
+
+
+/* CSS indicator */
+
+.floating-tip::before {
+    content: "";
+
+    position: absolute;
+
+    left: 16px;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #159895;
+
+    box-shadow:
+        0 0 0 4px rgba(21, 152, 149, 0.12);
+}
+
+
+.tip-one {
+    top: 10%;
+    right: 5%;
+}
+
+
+.tip-two {
+    bottom: 18%;
+    left: 0;
+
+    animation-delay: 1s;
+}
+
+
+.tip-three {
+    bottom: 4%;
+    right: 8%;
+
+    animation-delay: 2s;
+}
+
+
+@keyframes tipFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.awareness-stats {
+    padding: 25px 0;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #edf2f2;
+}
+
+
+.awareness-stats__grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+
+.awareness-stat {
+    text-align: center;
+
+    padding: 20px;
+}
+
+
+.awareness-stat strong {
+    display: block;
+
+    font-family: "Sora", sans-serif;
+
+    font-size: 1.8rem;
+
+    color: #159895;
+}
+
+
+.awareness-stat span {
+    color: #6b7777;
+
+    font-size: 0.9rem;
+}
+
+
+/* =========================================================
+   SECTION HEADINGS
+========================================================= */
+
+.awareness-section-heading {
+    text-align: center;
+
+    max-width: 700px;
+
+    margin: 0 auto 40px;
+}
+
+
+.awareness-section-heading h2 {
+    margin: 10px 0;
+
+    font-family: "Sora", sans-serif;
+
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+
+.awareness-section-heading p {
+    color: #687474;
+}
+
+
+/* =========================================================
+   QUIZ
+========================================================= */
+
+.awareness-game-section {
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            rgba(87, 197, 182, 0.08),
+            transparent 30%
+        );
+}
+
+
+.quiz-card {
+    max-width: 800px;
+
+    margin: auto;
+
+    padding: 30px;
+
+    border: 1px solid #dfeaea;
+
+    border-radius: 28px;
+
+    background: white;
+
+    box-shadow:
+        0 25px 70px rgba(26, 95, 122, 0.1);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.quiz-card--correct {
+    box-shadow:
+        0 25px 70px rgba(34, 160, 110, 0.16);
+}
+
+
+.quiz-card--wrong {
+    box-shadow:
+        0 25px 70px rgba(210, 70, 70, 0.14);
+}
+
+
+.quiz-top {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 14px;
+
+    color: #657171;
+
+    font-size: 0.85rem;
+
+    font-weight: 800;
+}
+
+
+.quiz-progress {
+    height: 8px;
+
+    overflow: hidden;
+
+    border-radius: 999px;
+
+    background: #edf2f2;
+
+    margin-bottom: 30px;
+}
+
+
+.quiz-progress__bar {
+    width: 0;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            #159895,
+            #57c5b6
+        );
+
+    transition:
+        width 0.4s ease;
+}
+
+
+/* =========================================================
+   MESSAGE
+========================================================= */
+
+.message-preview {
+    overflow: hidden;
+
+    border: 1px solid #e5eeee;
+
+    border-radius: 20px;
+
+    background: #f9fbfb;
+}
+
+
+.message-preview__top {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 18px;
+
+    border-bottom: 1px solid #e5eeee;
+
+    background: white;
+}
+
+
+/* CSS message avatar */
+
+.message-avatar {
+    position: relative;
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 14px;
+
+    background: #e6f7f5;
+}
+
+
+/* Chat bubble */
+
+.message-avatar::before {
+    content: "";
+
+    position: absolute;
+
+    width: 20px;
+    height: 14px;
+
+    left: 13px;
+    top: 12px;
+
+    border-radius: 5px;
+
+    border: 2px solid #159895;
+}
+
+
+/* Bubble tail */
+
+.message-avatar::after {
+    content: "";
+
+    position: absolute;
+
+    left: 15px;
+    top: 25px;
+
+    width: 7px;
+    height: 7px;
+
+    background: #e6f7f5;
+
+    border-left: 2px solid #159895;
+    border-bottom: 2px solid #159895;
+
+    transform: skew(-25deg);
+}
+
+
+.message-preview__top strong {
+    display: block;
+}
+
+
+.message-preview__top small {
+    color: #899393;
+}
+
+
+.message-preview__content {
+    min-height: 150px;
+
+    padding: 30px;
+
+    color: #283333;
+
+    font-size: 1.08rem;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   FEEDBACK
+========================================================= */
+
+.quiz-feedback {
+    margin-top: 20px;
+
+    padding: 18px 20px;
+
+    border-radius: 16px;
+
+    background: #f1faf8;
+
+    border: 1px solid #d8efec;
+}
+
+
+.quiz-feedback__title {
+    font-weight: 900;
+
+    margin-bottom: 6px;
+}
+
+
+.quiz-feedback p {
+    margin: 0;
+
+    color: #526060;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   ANSWER BUTTONS
+========================================================= */
+
+.quiz-actions {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 15px;
+
+    margin-top: 25px;
+}
+
+
+.quiz-answer {
+    min-height: 65px;
+
+    border: 2px solid #dfeaea;
+
+    border-radius: 16px;
+
+    background: white;
+
+    font-family: inherit;
+
+    font-size: 1rem;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition:
+        all 0.2s ease;
+}
+
+
+.quiz-answer:hover:not(:disabled) {
+    transform: translateY(-3px);
+
+    border-color: #159895;
+}
+
+
+.quiz-answer:disabled {
+    cursor: default;
+}
+
+
+.quiz-answer.is-correct {
+    border-color: #25a879;
+
+    background: #ecfbf5;
+}
+
+
+.quiz-answer.is-wrong {
+    border-color: #d95d5d;
+
+    background: #fff1f1;
+}
+
+
+/* CSS REAL check */
+
+.answer-symbol {
+    display: inline-block;
+
+    position: relative;
+
+    width: 18px;
+    height: 18px;
+
+    margin-right: 9px;
+
+    vertical-align: -4px;
+
+    border-radius: 50%;
+}
+
+
+.answer-symbol--real {
+    border: 2px solid #25a879;
+}
+
+
+.answer-symbol--real::after {
+    content: "";
+
+    position: absolute;
+
+    width: 8px;
+    height: 4px;
+
+    left: 3px;
+    top: 4px;
+
+    border-left: 2px solid #25a879;
+    border-bottom: 2px solid #25a879;
+
+    transform: rotate(-45deg);
+}
+
+
+/* CSS warning triangle */
+
+.answer-symbol--fake {
+    width: 0;
+    height: 0;
+
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-bottom: 17px solid #d95d5d;
+
+    border-radius: 2px;
+}
+
+
+.answer-symbol--fake::after {
+    content: "";
+
+    position: absolute;
+
+    width: 2px;
+    height: 6px;
+
+    left: -1px;
+    top: 6px;
+
+    background: white;
+}
+
+
+.quiz-next {
+    width: 100%;
+
+    margin-top: 15px;
+
+    padding: 15px;
+
+    border: 0;
+
+    border-radius: 14px;
+
+    background: #173f43;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   RESULT
+========================================================= */
+
+.quiz-result {
+    max-width: 700px;
+
+    margin: auto;
+
+    padding: 55px 30px;
+
+    text-align: center;
+
+    border-radius: 28px;
+
+    background: white;
+
+    border: 1px solid #dfeaea;
+
+    box-shadow:
+        0 25px 70px rgba(26, 95, 122, 0.1);
+}
+
+
+/* CSS trophy-style medal */
+
+.quiz-result__icon {
+    position: relative;
+
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+
+    background: #e8f8f6;
+
+    border: 5px solid #159895;
+}
+
+
+.quiz-result__icon::before {
+    content: "";
+
+    position: absolute;
+
+    width: 22px;
+    height: 22px;
+
+    left: 19px;
+    top: 17px;
+
+    border-radius: 50%;
+
+    background: #159895;
+}
+
+
+.quiz-result__icon::after {
+    content: "";
+
+    position: absolute;
+
+    width: 24px;
+    height: 5px;
+
+    left: 18px;
+    bottom: 13px;
+
+    border-radius: 999px;
+
+    background: #159895;
+}
+
+
+.quiz-result h2 {
+    margin: 12px 0;
+
+    font-family: "Sora", sans-serif;
+}
+
+
+.quiz-result__score {
+    margin: 20px 0;
+}
+
+
+.quiz-result__score strong {
+    font-family: "Sora", sans-serif;
+
+    font-size: 5rem;
+
+    color: #159895;
+}
+
+
+.quiz-result__score span {
+    font-size: 1.4rem;
+
+    color: #778282;
+}
+
+
+.quiz-result__actions {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+
+/* =========================================================
+   5 SECOND CHECK
+========================================================= */
+
+.scam-check-section {
+    padding: 90px 0;
+
+    background: #173f43;
+
+    color: white;
+}
+
+
+.scam-check {
+    text-align: center;
+}
+
+
+.scam-check__heading {
+    max-width: 700px;
+
+    margin: auto;
+}
+
+
+.scam-check-section .scam-check__heading h2 {
+    margin: 12px 0;
+
+    font-family: "Sora", sans-serif;   /* change the font here */
+    font-size: clamp(2rem, 4vw, 3rem); /* change the size here */
+    font-weight: 800;                  /* 600 = lighter, 800 = bolder */
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+
+    color: #ffffff;                    /* white, readable on the dark background */
+}
+
+
+.scam-check__heading p {
+    color: #c5dddd;
+}
+
+
+.scam-check__steps {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 15px;
+
+    margin-top: 45px;
+}
+
+
+.check-step {
+    position: relative;
+
+    padding: 25px 15px;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.check-step:hover {
+    transform: translateY(-4px);
+
+    background:
+        rgba(255, 255, 255, 0.1);
+}
+
+
+.check-step span {
+    display: grid;
+
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    margin: 0 auto 12px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(110, 216, 204, 0.5);
+
+    color: #6ed8cc;
+
+    font-size: 0.75rem;
+
+    font-weight: 900;
+}
+
+
+.check-step strong {
+    font-size: 0.9rem;
+}
+
+
+.check-step p {
+    margin: 10px 0 0;
+
+    color: #b8cece;
+
+    font-size: 0.82rem;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   SCAM LIBRARY
+========================================================= */
+
+.scam-library {
+    max-width: 900px;
+
+    margin: auto;
+
+    display: grid;
+
+    gap: 14px;
+}
+
+
+.scam-card {
+    overflow: hidden;
+
+    border: 1px solid #e0eaea;
+
+    border-radius: 18px;
+
+    background: white;
+
+    transition:
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.scam-card:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.06);
+}
+
+
+.scam-card summary {
+    display: grid;
+
+    grid-template-columns:
+        auto 1fr auto;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 20px;
+
+    cursor: pointer;
+
+    list-style: none;
+}
+
+
+.scam-card summary::-webkit-details-marker {
+    display: none;
+}
+
+
+/* =========================================================
+   CSS SCAM ICONS
+========================================================= */
+
+.scam-icon {
+    position: relative;
+
+    width: 48px;
+    height: 48px;
+
+    display: block;
+
+    border-radius: 14px;
+
+    background: #eef9f7;
+}
+
+
+/* Phishing */
+
+.scam-icon--phishing::before {
+    content: "";
+
+    position: absolute;
+
+    width: 20px;
+    height: 14px;
+
+    left: 13px;
+    top: 14px;
+
+    border: 2px solid #159895;
+
+    border-radius: 50% 50% 45% 45%;
+
+    transform: rotate(-25deg);
+}
+
+
+.scam-icon--phishing::after {
+    content: "";
+
+    position: absolute;
+
+    width: 15px;
+    height: 2px;
+
+    left: 17px;
+    top: 25px;
+
+    background: #159895;
+
+    transform: rotate(-25deg);
+}
+
+
+/* Payment */
+
+.scam-icon--payment::before {
+    content: "";
+
+    position: absolute;
+
+    width: 24px;
+    height: 16px;
+
+    left: 12px;
+    top: 16px;
+
+    border: 2px solid #159895;
+
+    border-radius: 4px;
+}
+
+
+.scam-icon--payment::after {
+    content: "";
+
+    position: absolute;
+
+    width: 24px;
+    height: 2px;
+
+    left: 12px;
+    top: 22px;
+
+    background: #159895;
+}
+
+
+/* Job */
+
+.scam-icon--job::before {
+    content: "";
+
+    position: absolute;
+
+    width: 24px;
+    height: 17px;
+
+    left: 12px;
+    top: 17px;
+
+    border: 2px solid #159895;
+
+    border-radius: 4px;
+}
+
+
+.scam-icon--job::after {
+    content: "";
+
+    position: absolute;
+
+    width: 10px;
+    height: 5px;
+
+    left: 19px;
+    top: 12px;
+
+    border: 2px solid #159895;
+
+    border-bottom: 0;
+
+    border-radius: 4px 4px 0 0;
+}
+
+
+/* Investment */
+
+.scam-icon--investment::before {
+    content: "";
+
+    position: absolute;
+
+    width: 25px;
+    height: 15px;
+
+    left: 11px;
+    top: 22px;
+
+    border-left: 3px solid #159895;
+    border-bottom: 3px solid #159895;
+
+    transform: skewY(-30deg);
+}
+
+
+.scam-icon--investment::after {
+    content: "";
+
+    position: absolute;
+
+    width: 11px;
+    height: 11px;
+
+    right: 8px;
+    top: 11px;
+
+    border-top: 3px solid #159895;
+    border-right: 3px solid #159895;
+}
+
+
+/* Digital arrest */
+
+.scam-icon--arrest::before {
+    content: "";
+
+    position: absolute;
+
+    width: 20px;
+    height: 25px;
+
+    left: 14px;
+    top: 10px;
+
+    border: 2px solid #159895;
+
+    border-radius: 4px;
+}
+
+
+.scam-icon--arrest::after {
+    content: "";
+
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    left: 20px;
+    top: 16px;
+
+    border-radius: 50%;
+
+    background: #159895;
+}
+
+
+/* OTP */
+
+.scam-icon--otp::before {
+    content: "";
+
+    position: absolute;
+
+    width: 22px;
+    height: 29px;
+
+    left: 13px;
+    top: 9px;
+
+    border: 2px solid #159895;
+
+    border-radius: 5px;
+}
+
+
+.scam-icon--otp::after {
+    content: "";
+
+    position: absolute;
+
+    width: 6px;
+    height: 2px;
+
+    left: 21px;
+    bottom: 14px;
+
+    background: #159895;
+
+    box-shadow:
+        0 -9px 0 #159895,
+        0 -18px 0 #159895;
+}
+
+
+/* Lottery */
+
+.scam-icon--lottery::before {
+    content: "";
+
+    position: absolute;
+
+    width: 25px;
+    height: 25px;
+
+    left: 11px;
+    top: 11px;
+
+    border: 2px solid #159895;
+
+    transform: rotate(45deg);
+
+    border-radius: 5px;
+}
+
+
+.scam-icon--lottery::after {
+    content: "";
+
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    left: 20px;
+    top: 20px;
+
+    border-radius: 50%;
+
+    background: #159895;
+}
+
+
+/* Customer support */
+
+.scam-icon--support::before {
+    content: "";
+
+    position: absolute;
+
+    width: 27px;
+    height: 27px;
+
+    left: 10px;
+    top: 10px;
+
+    border: 3px solid #159895;
+
+    border-bottom-color: transparent;
+
+    border-radius: 50%;
+}
+
+
+.scam-icon--support::after {
+    content: "";
+
+    position: absolute;
+
+    width: 8px;
+    height: 14px;
+
+    left: 9px;
+    top: 22px;
+
+    border: 2px solid #159895;
+
+    border-radius: 5px;
+
+    box-shadow:
+        22px 0 0 -2px #eef9f7,
+        22px 0 0 0 #159895;
+}
+
+
+/* Romance */
+
+.scam-icon--romance::before {
+    content: "";
+
+    position: absolute;
+
+    width: 21px;
+    height: 21px;
+
+    left: 13px;
+    top: 12px;
+
+    background: #159895;
+
+    transform: rotate(45deg);
+
+    border-radius:
+        50% 50% 5px 50%;
+}
+
+
+.scam-icon--romance::after {
+    content: "";
+
+    position: absolute;
+
+    width: 12px;
+    height: 12px;
+
+    left: 17px;
+    top: 16px;
+
+    background: #eef9f7;
+
+    border-radius: 50%;
+}
+
+
+/* SIM */
+
+.scam-icon--sim::before {
+    content: "";
+
+    position: absolute;
+
+    width: 22px;
+    height: 28px;
+
+    left: 13px;
+    top: 9px;
+
+    border: 2px solid #159895;
+
+    border-radius: 4px;
+}
+
+
+.scam-icon--sim::after {
+    content: "";
+
+    position: absolute;
+
+    width: 10px;
+    height: 10px;
+
+    left: 19px;
+    top: 18px;
+
+    border: 2px solid #159895;
+
+    transform: rotate(45deg);
+}
+
+
+/* Loan */
+
+.scam-icon--loan::before {
+    content: "";
+
+    position: absolute;
+
+    width: 25px;
+    height: 17px;
+
+    left: 11px;
+    top: 15px;
+
+    border: 2px solid #159895;
+
+    border-radius: 50%;
+}
+
+
+.scam-icon--loan::after {
+    content: "";
+
+    position: absolute;
+
+    width: 7px;
+    height: 15px;
+
+    left: 20px;
+    top: 16px;
+
+    border-left: 2px solid #159895;
+    border-right: 2px solid #159895;
+}
+
+
+/* =========================================================
+   SCAM CARD TEXT
+========================================================= */
+
+.scam-card summary strong {
+    display: block;
+
+    color: #203838;
+}
+
+
+.scam-card summary small {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #7a8787;
+}
+
+
+.scam-arrow {
+    font-size: 1.5rem;
+
+    color: #159895;
+
+    transition:
+        transform 0.2s ease;
+}
+
+
+.scam-card[open] .scam-arrow {
+    transform: rotate(45deg);
+}
+
+
+.scam-card__body {
+    padding:
+        0 25px 25px 84px;
+
+    color: #596666;
+
+    line-height: 1.7;
+}
+
+
+.scam-card__body h4 {
+    margin: 18px 0 7px;
+
+    color: #173f43;
+}
+
+
+.scam-card__body ul {
+    padding-left: 20px;
+}
+
+
+.scam-card__body li {
+    margin: 5px 0;
+}
+
+
+/* =========================================================
+   FINAL CTA
+========================================================= */
+
+.awareness-final {
+    padding: 70px 0;
+
+    background: #f6fbfa;
+}
+
+
+.awareness-final__box {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 30px;
+
+    padding: 45px;
+
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e8f8f6,
+            #ffffff
+        );
+
+    border: 1px solid #d9eeeb;
+}
+
+
+.awareness-final h2 {
+    margin: 10px 0;
+
+    font-family: "Sora", sans-serif;
+}
+
+
+.awareness-final p {
+    margin: 0;
+
+    color: #687474;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .awareness-hero__inner {
+        grid-template-columns: 1fr;
+
+        text-align: center;
+    }
+
+
+    .awareness-hero__content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+
+    .awareness-hero__buttons {
+        justify-content: center;
+    }
+
+
+    .awareness-hero__visual {
+        min-height: 330px;
+    }
+
+
+    .awareness-stats__grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .scam-check__steps {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .awareness-final__box {
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .awareness-hero {
+        padding: 60px 0;
+    }
+
+
+    .awareness-shield {
+        width: 180px;
+        height: 210px;
+    }
+
+
+    .floating-tip {
+        font-size: 0.72rem;
+
+        padding:
+            9px 11px 9px 28px;
+    }
+
+
+    .floating-tip::before {
+        left: 10px;
+    }
+
+
+    .quiz-card {
+        padding: 18px;
+
+        border-radius: 20px;
+    }
+
+
+    .quiz-actions {
+        grid-template-columns: 1fr;
+    }
+
+
+    .message-preview__content {
+        min-height: 180px;
+
+        padding: 22px;
+    }
+
+
+    .scam-check__steps {
+        grid-template-columns: 1fr;
+    }
+
+
+    .scam-card__body {
+        padding-left: 25px;
+    }
+
+
+    .awareness-final__box {
+        padding: 30px 20px;
+    }
+
+}
+/* ==========================================================
+   HOME PAGE — CLEAN WEBSITE LOOK + LIVELY ANIMATION
+   ========================================================== */
+
+/* ---------- 1. One continuous light page (no slide bands) ---------- */
+html:has(.hero__lead) {
+  background: linear-gradient(180deg, #f7fdfc 0%, #ffffff 40%, #f3fbfa 100%) !important;
+}
+body:has(.hero__lead) { background: transparent !important; }
+
+.hero,
+.purpose-section, .pause-section, .story-section, .quickcheck-section,
+.wisdom-section, .snapshot-section, .quiz-section, .family-section {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Drifting coloured glows behind the whole page */
+body:has(.hero__lead)::before {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(30% 35% at 15% 20%, rgba(21,152,149,0.20), transparent 70%),
+    radial-gradient(28% 32% at 85% 25%, rgba(120,190,255,0.22), transparent 70%),
+    radial-gradient(32% 36% at 70% 80%, rgba(94,201,196,0.22), transparent 70%),
+    radial-gradient(25% 30% at 10% 85%, rgba(255,200,160,0.18), transparent 70%);
+  filter: blur(30px);
+  animation: homeGlowDrift 22s ease-in-out infinite alternate;
+}
+@keyframes homeGlowDrift {
+  0%   { transform: translate(0,0) scale(1); }
+  50%  { transform: translate(3%,-3%) scale(1.08); }
+  100% { transform: translate(-3%,3%) scale(1.04); }
+}
+
+/* Faint dotted texture that slowly moves */
+body:has(.hero__lead)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(21,152,149,0.16) 1.3px, transparent 1.6px);
+  background-size: 28px 28px;
+  animation: homeDots 40s linear infinite;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+}
+@keyframes homeDots { to { background-position: 280px 280px; } }
+
+/* Recolour the hero glow from blue to teal */
+.hero.scamtrana-aurora::after {
+  background:
+    radial-gradient(35% 45% at 20% 30%, rgba(21,152,149,0.38), transparent 70%),
+    radial-gradient(30% 40% at 80% 20%, rgba(94,201,196,0.40), transparent 70%),
+    radial-gradient(40% 50% at 50% 85%, rgba(120,190,255,0.30), transparent 70%) !important;
+}
+.hero.scamtrana-spotlight::before {
+  background: radial-gradient(500px circle at var(--mx) var(--my), rgba(21,152,149,0.14), transparent 45%) !important;
+}
+
+/* ---------- 2. Hero: text on the left, picture beside it on the right ---------- */
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 2.5rem;
+}
+.hero__image { display: flex; justify-content: center; }
+.hero__art { width: 100%; max-width: 460px; height: auto; }
+@media (max-width: 800px) {
+  .hero__grid { grid-template-columns: 1fr; }
+  .hero__image { order: -1; }
+  .hero__art { max-width: 300px; }
+}
+
+/* ---------- 3. Colourful text ---------- */
+body:has(.hero__lead) main h1 {
+  background: linear-gradient(90deg, #0e7c7a, #159895, #3aa8d8, #159895, #0e7c7a);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #159895 !important;
+  animation: homeTextFlow 8s linear infinite;
+}
+@keyframes homeTextFlow { to { background-position: 250% 0; } }
+
+body:has(.hero__lead) main h2 { color: #0e7c7a !important; }
+body:has(.hero__lead) main h3 { color: #159895 !important; }
+body:has(.hero__lead) main .eyebrow,
+body:has(.hero__lead) main .hero__thought-label,
+body:has(.hero__lead) main .story-card__label { color: #159895 !important; }
+body:has(.hero__lead) main .hero__lead { color: #1a8580 !important; }
+body:has(.hero__lead) main p,
+body:has(.hero__lead) main li { color: #4d6767; }
+
+/* Heading underline that grows in */
+body:has(.hero__lead) main h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #159895, #5ec9c4);
+  animation: homeBar 2.5s ease-in-out infinite alternate;
+}
+@keyframes homeBar { from { width: 40px; } to { width: 110px; } }
+
+/* Eyebrow pulsing dot */
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #159895;
+  animation: homePulse 1.8s ease-out infinite;
+}
+@keyframes homePulse {
+  0%   { box-shadow: 0 0 0 0 rgba(21,152,149,0.5); }
+  100% { box-shadow: 0 0 0 10px rgba(21,152,149,0); }
+}
+
+/* ---------- 4. Cards, buttons, numbers ---------- */
+.pause-card, .pause-step, .story-card, .quickcheck,
+.hero__thought, .livestats__item {
+  background: rgba(255,255,255,0.85);
+  border: 1px solid rgba(21,152,149,0.18);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(21,152,149,0.10);
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.pause-step:hover, .story-card:hover, .quickcheck:hover,
+.hero__thought:hover, .livestats__item:hover {
+  transform: translateY(-6px);
+  border-color: rgba(21,152,149,0.5);
+  box-shadow: 0 18px 45px rgba(21,152,149,0.25);
+}
+
+.btn { transition: transform .2s ease, box-shadow .2s ease; }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(21,152,149,0.28); }
+.btn--primary { background: #159895 !important; }
+.btn--primary:hover { background: #0e7c7a !important; }
+
+.purpose-story__number, .pause-step span {
+  color: #159895;
+  display: inline-block;
+  animation: tipFloat 3.5s ease-in-out infinite;
+}
+
+/* ---------- 5. Reveal on scroll (Chrome / Edge / newer browsers) ---------- */
+@supports (animation-timeline: view()) {
+  main .section .container > *,
+  .pause-step {
+    animation: homeReveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+  .pause-step:nth-child(2) { animation-range: entry 5% entry 50%; }
+  .pause-step:nth-child(3) { animation-range: entry 10% entry 55%; }
+  .pause-step:nth-child(4) { animation-range: entry 15% entry 60%; }
+}
+@keyframes homeReveal {
+  from { opacity: 0; transform: translateY(50px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Respect "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+  body:has(.hero__lead)::before, body:has(.hero__lead)::after,
+  .hero__inner::before, .hero__inner::after, main h1, main h2::after,
+  .eyebrow::before, .purpose-story__number, .pause-step span { animation: none !important; }
+}

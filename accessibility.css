@@ -1,0 +1,96 @@
+/* ============================================================
+   SCAMTRANA — accessibility.css
+   Large, readable defaults + high-contrast mode for senior users.
+   ============================================================ */
+
+:root {
+  --scamtrana-base-font: 16px;
+  --scamtrana-primary: #1a5f7a;
+  --scamtrana-primary-dark: #0f3d4f;
+  --scamtrana-accent: #ff6b35;
+}
+
+/* Body text scales with the accessibility font-size buttons */
+body {
+  font-size: var(--scamtrana-base-font);
+  line-height: 1.6;
+  transition: font-size 0.25s ease;
+}
+
+button, input, select, a.btn {
+  font-size: inherit;
+}
+
+/* Bigger, easy-to-hit tap targets everywhere — helps shaky hands too */
+button, .btn, input, select {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* --- Accessibility toolbar --- */
+.scamtrana-a11y-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+.scamtrana-a11y-bar button {
+  background: var(--scamtrana-primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.scamtrana-a11y-bar button:hover,
+.scamtrana-a11y-bar button:focus-visible {
+  background: var(--scamtrana-primary-dark);
+  transform: scale(1.08);
+}
+
+.scamtrana-a11y-bar button:active {
+  transform: scale(0.95);
+}
+
+/* --- High contrast mode --- */
+body.scamtrana-high-contrast {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+body.scamtrana-high-contrast a {
+  color: #ffd700 !important;
+}
+
+body.scamtrana-high-contrast button,
+body.scamtrana-high-contrast .btn {
+  background: #ffd700 !important;
+  color: #000 !important;
+  border: 2px solid #fff !important;
+}
+
+body.scamtrana-high-contrast * {
+  border-color: #fff !important;
+}
+
+body.scamtrana-high-contrast img,
+body.scamtrana-high-contrast video {
+  filter: grayscale(40%) contrast(1.2);
+}
+
+/* Respect users who've asked their OS to reduce motion —
+   important since this project also ships flashy animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

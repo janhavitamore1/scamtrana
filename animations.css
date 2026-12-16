@@ -1,0 +1,140 @@
+/* ============================================================
+   SCAMTRANA — animations.css
+   "Next level" visual polish. Pair with animations.js which
+   toggles the .reveal / .revealed classes and ripple effect.
+   ============================================================ */
+
+/* ---------- 1. Animated gradient hero background ---------- */
+.scamtrana-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(-45deg, #1a5f7a, #159895, #57c5b6, #1a5f7a);
+  background-size: 400% 400%;
+  animation: scamtranaGradientShift 12s ease infinite;
+  color: #fff;
+}
+
+@keyframes scamtranaGradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating shield / lock icon — thematically fits a scam-safety site */
+.scamtrana-float-icon {
+  display: inline-block;
+  animation: scamtranaFloat 3.5s ease-in-out infinite;
+}
+
+@keyframes scamtranaFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-14px) rotate(4deg); }
+}
+
+/* ---------- 2. Scroll-reveal (fade + rise into view) ---------- */
+.scamtrana-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.scamtrana-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Optional stagger — add .stagger-1, .stagger-2 ... to children */
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+
+/* ---------- 3. Button ripple effect ---------- */
+.scamtrana-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.scamtrana-ripple-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  transform: scale(0);
+  animation: scamtranaRippleAnim 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes scamtranaRippleAnim {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* ---------- 4. Card hover lift ---------- */
+.scamtrana-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scamtrana-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- 5. Pulsing "live alert" badge ---------- */
+.scamtrana-badge-pulse {
+  position: relative;
+}
+
+.scamtrana-badge-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: var(--scamtrana-accent, #ff6b35);
+  opacity: 0.6;
+  animation: scamtranaPulse 1.8s ease-out infinite;
+  z-index: -1;
+}
+
+@keyframes scamtranaPulse {
+  0%   { transform: scale(1);   opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* ---------- 6. Animated underline on nav links ---------- */
+.scamtrana-nav a {
+  position: relative;
+  text-decoration: none;
+}
+
+.scamtrana-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -2px;
+  width: 0%;
+  height: 2px;
+  background: currentColor;
+  transition: width 0.3s ease;
+}
+
+.scamtrana-nav a:hover::after,
+.scamtrana-nav a.active::after {
+  width: 100%;
+}
+
+/* ---------- 7. Animated counters (used with animations.js) ---------- */
+.scamtrana-counter {
+  font-weight: 800;
+  font-size: 2rem;
+}
+
+/* ---------- 8. Page-load fade-in ---------- */
+.scamtrana-page-enter {
+  animation: scamtranaPageFade 0.5s ease both;
+}
+
+@keyframes scamtranaPageFade {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,81 @@
+/* ============================================================
+   SCAMTRANA — extras.css  (load AFTER refine.css)
+   Small, calm finishing touches. All motion uses transform/opacity.
+   ============================================================ */
+
+/* 1. Reading progress bar (thin teal line under the browser top) */
+.st-progress {
+  position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 10000;
+  background: linear-gradient(90deg, #159895, #57c5b6);
+  transform: scaleX(0); transform-origin: 0 50%;
+  pointer-events: none; will-change: transform;
+}
+
+/* 2. Header gains a soft shadow once you scroll */
+.site-header { transition: box-shadow .4s var(--ease-out, ease), background-color .4s var(--ease-out, ease); }
+.site-header.is-scrolled { box-shadow: 0 6px 24px rgba(15, 95, 93, .10); }
+
+/* 3. Nav underline that slides in (current page stays underlined) */
+.site-nav a { position: relative; }
+.site-nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px;
+  background: currentColor; transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform .4s var(--ease-out, ease);
+}
+.site-nav a:hover::after, .site-nav a[aria-current="page"]::after { transform: scaleX(1); }
+.site-nav a[href="signup.html"]::after { display: none; }
+
+/* 4. Pause steps: the teal line "draws" across when the row scrolls into view */
+.pause-step { border-top: 2px solid rgba(21,152,149,.18) !important; position: relative; }
+.pause-step::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: #159895;
+  transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform .9s var(--ease-out, ease);
+}
+.pause-step.in-view::before { transform: scaleX(1); }
+.pause-step:nth-child(2)::before { transition-delay: .12s; }
+.pause-step:nth-child(3)::before { transition-delay: .24s; }
+.pause-step:nth-child(4)::before { transition-delay: .36s; }
+
+/* 5. Story quote rule grows down */
+.story-card { border-left-color: transparent !important; position: relative; }
+.story-card::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #159895;
+  transform: scaleY(0); transform-origin: 50% 0; transition: transform 1s var(--ease-out, ease);
+}
+.story-card.in-view::before { transform: scaleY(1); }
+
+/* 6. Results and feedback slide in instead of popping */
+.quiz__feedback:not([hidden]), .quickcheck__result:not([hidden]),
+#results:not([hidden]), #helplineResult:not(.hidden) {
+  animation: stCardIn .5s var(--ease-out, ease) both;
+}
+
+/* 7. Ticker fades at both edges */
+.scamtrana-ticker, .ticker {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+/* 8. Back-to-top button */
+.st-top {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60;
+  width: 48px; height: 48px; border: 0; border-radius: 50%;
+  background: #159895; color: #fff; cursor: pointer;
+  display: grid; place-items: center;
+  box-shadow: 0 10px 24px rgba(21,152,149,.30);
+  opacity: 0; transform: translate3d(0, 12px, 0); pointer-events: none;
+  transition: opacity .35s var(--ease-out, ease), transform .35s var(--ease-out, ease), background-color .25s;
+}
+.st-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.st-top:hover { background: #0e7c7a; }
+.st-top svg { width: 20px; height: 20px; }
+body:has(.sos) .st-top { bottom: 4.5rem; }   /* clear the alerts SOS bar */
+
+/* 9. Page-wide keyboard focus ring (accessibility + polish) */
+:focus-visible { outline: 3px solid rgba(21,152,149,.55); outline-offset: 3px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .st-progress, .st-top, .pause-step::before, .story-card::before { transition: none !important; }
+  .pause-step::before { transform: scaleX(1); } .story-card::before { transform: scaleY(1); }
+}

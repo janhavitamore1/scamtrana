@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>ScamTrana — Pause. Check. Stay Safe.</title>
+
+  <meta
+    name="description"
+    content="ScamTrana is a simple, friendly scam-awareness platform helping people recognise online fraud, pause before acting, and stay safer."
+  />
+
+  <meta name="theme-color" content="#fafaf9" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="index.css" />
+  <link rel="stylesheet" href="polish.css"/>
+  <link rel="stylesheet" href="enhance.css"/>
+  <link rel="stylesheet" href="animations.css"/>
+  <link rel="stylesheet" href="animations-pro.css"/>
+<link rel="stylesheet" href="accessibility.css"/>
+<link rel="stylesheet" href="refine.css"/>
+<link rel="stylesheet" href="effects.css"/>
+<link rel="stylesheet" href="header-update.css" />
+  <script src="auth-state.js"></script>
+</head>
+
+<body>
+
+  <!-- =========================================
+       PAGE LOADER
+       ========================================= -->
+
+  <div class="scamtrana-loader" id="scamtranaLoader">
+    <div class="scamtrana-loader__ring"></div>
+  </div>
+
+
+  <!-- =========================================
+       HEADER
+       ========================================= -->
+
+  <header class="site-header">
+
+    <div class="site-header__inner">
+
+      <div class="site-brand">
+        <a href="index.html" aria-label="ScamTrana home">
+          <img src="LOGO.png" alt="ScamTrana" class="site-logo" />
+        </a>
+      </div>
+
+      <div class="header-actions">
+
+        <div class="header-auth">
+          <a href="login.html" class="btn-login">Login</a>
+          <a href="signup.html" class="btn-signup">Sign Up</a>
+        </div>
+
+        <select id="langSwitcher" aria-label="Choose language">
+          <option value="en">English</option>
+          <option value="hi">हिंदी</option>
+          <option value="mr">मराठी</option>
+        </select>
+
+        <div id="accessibilityBar"></div>
+
+      </div>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="detector.html">Scam Detector</a></li>
+          <li><a href="alerts.html">Scam Alerts</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="awareness.html">Awareness</a></li>
+          <li><a href="helpline.html">Helpline</a></li>
+        </ul>
+      </nav>
+
+    </div>
+
+  </header>
+
+
+  <!-- =========================================
+       LIVE INFORMATION STRIP
+       ========================================= -->
+
+  <div class="scamtrana-ticker" aria-label="Current scam information">
+
+    <div
+      class="scamtrana-ticker__track"
+      id="tickerTrack"
+    >
+      <span>
+        New scam information is being checked and updated regularly.
+      </span>
+
+      <span>
+        Never share an OTP, PIN or password with someone who asks unexpectedly.
+      </span>
+
+      <span>
+        When a message creates panic, pause before you act.
+      </span>
+    </div>
+
+  </div>
+
+
+  <main>
+
+
+    <!-- =========================================
+         HERO
+         ========================================= -->
+
+    <section class="hero scamtrana-aurora scamtrana-spotlight">
+
+      <div class="container hero__inner">
+
+        <div class="hero__grid">
+
+          <div class="hero__text">
+
+        <p class="eyebrow">
+          A safer internet starts with one small pause.
+        </p>
+
+        <h1>
+          Don't let urgency<br />
+          make the decision for you.
+        </h1>
+
+        <p class="hero__lead">
+          ScamTrana exists to make online safety easier to understand,
+          easier to remember, and easier to practise — for everyone.
+        </p>
+
+        <div class="hero__thought">
+
+          <span class="hero__thought-label">
+            THE SCAMTRANA IDEA
+          </span>
+
+          <p>
+            A scam does not always look suspicious.
+            Sometimes it looks like a message from your bank,
+            a parcel notification, a job offer, or even someone
+            you trust.
+          </p>
+
+          <strong>
+            The safest response is often simply to pause.
+          </strong>
+
+        </div>
+
+          </div>
+
+          <div class="hero__image">
+            <img
+              src="hero-shield.svg"
+              alt="A shield protecting a suspicious message that is being checked"
+              class="hero__art"
+            />
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         OUR PURPOSE
+         ========================================= -->
+
+    <section class="section purpose-section">
+
+      <div class="container">
+
+        <div class="purpose-intro">
+
+          <p class="eyebrow">
+            Our goal
+          </p>
+
+          <h2>
+            Building a Scam-Safe Nation,
+            one informed person at a time.
+          </h2>
+
+          <p class="section__lead">
+            ScamTrana is not here to make people afraid of the internet.
+            It is here to make people feel confident using it.
+          </p>
+
+        </div>
+
+
+        <div class="purpose-story">
+
+          <div class="purpose-story__number">
+            01
+          </div>
+
+          <div class="purpose-story__content">
+
+            <h3>
+              We believe awareness should belong to everyone.
+            </h3>
+
+            <p>
+              You do not need to be a technology expert to recognise
+              a scam. You do not need to understand complicated
+              computer terms. You only need to know a few simple
+              warning signs and give yourself enough time to think.
+            </p>
+
+            <p>
+              That is the kind of awareness we want to build —
+              simple enough for a first-time smartphone user,
+              useful enough for someone who spends every day online,
+              and clear enough to share with your family.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         THE PAUSE
+         ========================================= -->
+
+    <section class="section pause-section">
+
+      <div class="container">
+
+        <div class="pause-card">
+
+          <p class="eyebrow">
+            The ScamTrana habit
+          </p>
+
+          <h2>
+            Before you tap,
+            take five seconds.
+          </h2>
+
+          <div class="pause-sequence">
+
+            <div class="pause-step">
+              <span>01</span>
+              <h3>Stop</h3>
+              <p>
+                Don't let a threatening or exciting message
+                rush you into a decision.
+              </p>
+            </div>
+
+            <div class="pause-step">
+              <span>02</span>
+              <h3>Look</h3>
+              <p>
+                Check who sent it and whether the request
+                actually makes sense.
+              </p>
+            </div>
+
+            <div class="pause-step">
+              <span>03</span>
+              <h3>Think</h3>
+              <p>
+                Ask yourself: "Would I normally be asked
+                to do this?"
+              </p>
+            </div>
+
+            <div class="pause-step">
+              <span>04</span>
+              <h3>Verify</h3>
+              <p>
+                Use a trusted source instead of the number,
+                link or contact given in the message.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         REAL LIFE STORY
+         ========================================= -->
+
+    <section class="section story-section">
+
+      <div class="container story-layout">
+
+        <div class="story-heading">
+
+          <p class="eyebrow">
+            A story that could happen to anyone
+          </p>
+
+          <h2>
+            "Your bank account will be blocked today."
+          </h2>
+
+        </div>
+
+
+        <article class="story-card">
+
+          <div class="story-card__label">
+            A COMMON SCAM
+          </div>
+
+          <p class="story-card__message">
+            "Your KYC has expired. Your bank account will be
+            blocked within two hours. Click this link immediately
+            to update your details."
+          </p>
+
+          <div class="story-card__divider"></div>
+
+          <h3>
+            What makes this message dangerous?
+          </h3>
+
+          <ul>
+            <li>
+              It creates fear.
+            </li>
+
+            <li>
+              It gives you very little time to think.
+            </li>
+
+            <li>
+              It tells you exactly what to click.
+            </li>
+
+            <li>
+              It uses something important — your bank account —
+              to make the message feel real.
+            </li>
+          </ul>
+
+          <p class="story-card__lesson">
+            The trick is not only the fake message.
+            The trick is making you act before you think.
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         QUICK LINK CHECKER
+         ========================================= -->
+
+    <section class="section quickcheck-section">
+
+      <div class="container">
+
+        <div class="quickcheck-intro">
+
+          <p class="eyebrow">
+            Try it yourself
+          </p>
+
+          <h2>
+            A link looks real.
+            But is it?
+          </h2>
+
+          <p>
+            If you receive a suspicious website link,
+            you can check it here before opening it.
+          </p>
+
+        </div>
+
+
+        <form
+          class="quickcheck"
+          id="quickForm"
+          aria-label="Quick link safety check"
+        >
+
+          <label for="qcUrl">
+            Paste the suspicious link below
+          </label>
+
+          <div class="quickcheck__row">
+
+            <input
+              id="qcUrl"
+              type="text"
+              placeholder="Example: hdfc-kyc-update.xyz"
+              autocomplete="off"
+              inputmode="url"
+            />
+
+            <button
+              class="btn btn--primary scamtrana-magnetic"
+              id="qcBtn"
+              type="submit"
+            >
+              Check link
+            </button>
+
+          </div>
+
+          <div
+            class="quickcheck__result"
+            id="qcResult"
+            aria-live="polite"
+            hidden
+          ></div>
+
+        </form>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         SCAM WISDOM / QUOTES
+         ========================================= -->
+
+    <section class="section wisdom-section">
+
+      <div class="container">
+
+        <div class="wisdom-heading">
+
+          <p class="eyebrow">
+            ScamTrana wisdom
+          </p>
+
+          <h2>
+            Things worth remembering.
+          </h2>
+
+        </div>
+
+
+        <div
+          class="wisdom-display"
+          id="wisdomDisplay"
+          aria-live="polite"
+        >
+
+          <p class="wisdom-quote" id="wisdomQuote">
+            "A message can be urgent.
+            Your decision does not have to be."
+          </p>
+
+          <p class="wisdom-source" id="wisdomSource">
+            — The ScamTrana principle
+          </p>
+
+        </div>
+
+
+        <div class="wisdom-notes">
+
+          <article>
+            <span>01</span>
+            <h3>
+              Fear is a warning sign.
+            </h3>
+            <p>
+              If someone is trying to scare you into acting
+              immediately, slow down.
+            </p>
+          </article>
+
+          <article>
+            <span>02</span>
+            <h3>
+              Excitement can be a warning sign too.
+            </h3>
+            <p>
+              Unexpected prizes, easy money and unbelievable
+              offers deserve a second look.
+            </p>
+          </article>
+
+          <article>
+            <span>03</span>
+            <h3>
+              Asking questions is smart.
+            </h3>
+            <p>
+              A genuine organisation will not mind you taking
+              time to verify a request.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         LIVE SCAM SNAPSHOT
+         ========================================= -->
+
+    <section class="section snapshot-section">
+
+      <div class="container">
+
+        <div class="snapshot-intro">
+
+          <p class="eyebrow">
+            What is happening around us
+          </p>
+
+          <h2>
+            Stay aware without living in fear.
+          </h2>
+
+          <p>
+            Scam activity changes constantly. These numbers give
+            a simple snapshot of what our system is currently
+            receiving.
+          </p>
+
+        </div>
+
+
+        <div class="livestats">
+
+          <div class="livestats__grid">
+
+            <div class="livestats__item">
+
+              <span class="livestats__label">
+                Current threat level
+              </span>
+
+              <strong id="statLevel">
+                Loading
+              </strong>
+
+            </div>
+
+
+            <div class="livestats__item">
+
+              <span class="livestats__label">
+                Active alerts
+              </span>
+
+              <strong id="statCount">
+                Loading
+              </strong>
+
+            </div>
+
+
+            <div class="livestats__item">
+
+              <span class="livestats__label">
+                Most recent warning
+              </span>
+
+              <strong id="statLatest">
+                Loading
+              </strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         SCAM OR LEGIT QUIZ
+         ========================================= -->
+
+    <section class="section quiz-section" id="quizSection">
+
+      <div class="container">
+
+        <div class="quiz-intro">
+
+          <p class="eyebrow">
+            A little challenge
+          </p>
+
+          <h2>
+            Would you spot the scam?
+          </h2>
+
+          <p>
+            No technical knowledge needed.
+            Just read the message and trust your instincts.
+          </p>
+
+        </div>
+
+
+        <div
+          class="quiz"
+          id="quiz"
+          aria-live="polite"
+        >
+
+          <p
+            class="quiz__progress"
+            id="quizProgress"
+          ></p>
+
+          <blockquote
+            class="quiz__message"
+            id="quizMessage"
+          ></blockquote>
+
+
+          <div
+            class="quiz__choices"
+            id="quizChoices"
+          >
+
+            <button
+              type="button"
+              class="btn btn--primary"
+              data-answer="scam"
+            >
+              This looks like a scam
+            </button>
+
+            <button
+              type="button"
+              class="btn btn--ghost"
+              data-answer="legit"
+            >
+              This looks genuine
+            </button>
+
+          </div>
+
+
+          <div
+            class="quiz__feedback"
+            id="quizFeedback"
+            hidden
+          ></div>
+
+
+          <button
+            type="button"
+            class="btn btn--primary"
+            id="quizNext"
+            hidden
+          >
+            Next message
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         FAMILY AWARENESS
+         ========================================= -->
+
+    <section class="section family-section">
+
+      <div class="container family-layout">
+
+        <div>
+
+          <p class="eyebrow">
+            Share the habit
+          </p>
+
+          <h2>
+            Talk about scams at home.
+          </h2>
+
+        </div>
+
+
+        <div class="family-message">
+
+          <p>
+            Your parents may receive a suspicious bank call.
+            Your grandparents may receive a fake parcel message.
+            Your friend may get an unbelievable job offer.
+            Someone in your family may be asked for an OTP.
+          </p>
+
+          <p>
+            A five-minute conversation today can make it easier
+            for someone to recognise the warning signs tomorrow.
+          </p>
+
+          <strong>
+            Scam awareness works better when we share it.
+          </strong>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         EMERGENCY SECTION
+         ========================================= -->
+
+    <section class="section sos-panel">
+
+      <div class="container sos-panel__inner">
+
+        <div>
+
+          <p class="eyebrow">
+            If money has already been lost
+          </p>
+
+          <h2>
+            Don't wait because you're embarrassed.
+          </h2>
+
+          <p>
+            If you believe you have been a victim of online
+            financial fraud in India, act as quickly as possible.
+            Keep transaction details, messages and other evidence
+            available when reporting.
+          </p>
+
+        </div>
+
+
+        <div class="sos-panel__actions">
+
+          <a
+            class="btn btn--primary"
+            href="tel:1930"
+          >
+            Call 1930
+          </a>
+
+          <a
+            class="btn btn--ghost"
+            href="https://cybercrime.gov.in"
+            target="_blank"
+            rel="noopener"
+          >
+            Report online
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================================
+       FOOTER
+       ========================================= -->
+
+  <footer class="site-footer">
+
+    <div class="container">
+
+      <p>
+        ScamTrana — building awareness for a safer digital India.
+      </p>
+
+      <p>
+        Educational information only. Always verify important
+        information through official sources.
+      </p>
+
+    </div>
+
+  </footer>
+
+
+  <!-- =========================================
+       SCRIPTS
+       ========================================= -->
+
+  <script src="accessibility.js"></script>
+  <script src="animations.js"></script>
+  <script src="animations-pro.js"></script>
+  <script src="home.js"></script>
+
+    <script src="site-translate.js"></script>
+    <script src="sos-button.js"></script>
+  </body>
+</html>

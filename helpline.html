@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Helpline Contacts — ScamTrana</title>
+    <meta
+      name="description"
+      content="Answer a few questions about your scam and get the right helpline to call — cyber crime, bank fraud, telecom fraud and emergencies."
+    />
+    <meta name="theme-color" content="#fafaf9" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="polish.css"/>
+  <link rel="stylesheet" href="enhance.css"/>
+  <link rel="stylesheet" href="animations.css"/>
+  <link rel="stylesheet" href="animations-pro.css"/>
+<link rel="stylesheet" href="accessibility.css"/>
+<link rel="stylesheet" href="refine.css"/>
+<link rel="stylesheet" href="effects.css"/>
+<link rel="stylesheet" href="header-update.css" />
+    <!--
+      The styles below are scoped to this page only (questionnaire form +
+      result card + urgent banner). Move them into index.css whenever
+      convenient so this page stays consistent with the rest of the site.
+    -->
+    <style>
+      .helpline-form {
+        display: grid;
+        gap: 1rem;
+        max-width: 640px;
+      }
+      .helpline-form label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.35rem;
+      }
+      .helpline-form select,
+      .helpline-form textarea {
+        width: 100%;
+        padding: 0.6rem 0.75rem;
+        border: 1px solid #d6d3d1;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 1rem;
+        background: #fff;
+      }
+      .helpline-form textarea {
+        min-height: 90px;
+        resize: vertical;
+      }
+      .helpline-form .checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .helpline-form .checkbox-row label {
+        margin-bottom: 0;
+        font-weight: 500;
+      }
+      .helpline-submit-btn {
+        justify-self: start;
+        padding: 0.7rem 1.4rem;
+        border: none;
+        border-radius: 8px;
+        background: #1c1917;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .helpline-submit-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      #helplineResult {
+        margin-top: 1.5rem;
+      }
+      #helplineResult.hidden {
+        display: none;
+      }
+      .urgent-banner {
+        background: #fef2f2;
+        border: 1px solid #fca5a5;
+        color: #991b1b;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+      .category-heading {
+        text-transform: capitalize;
+        margin: 2rem 0 0.75rem;
+      }
+      .category-heading:first-child {
+        margin-top: 0;
+      }
+      .contact-number.unverified {
+        color: #78716c;
+        font-style: italic;
+      }
+      .form-status {
+        font-size: 0.9rem;
+        color: #78716c;
+      }
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a href="index.html" aria-label="ScamGuard home">
+          <img src="logo.png" alt="ScamGuard logo" class="site-logo" />
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="detector.html">Scam Detector</a></li>
+            <li><a href="alerts.html">Scam Alerts</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="awareness.html">Awareness</a></li>
+            <li><a href="helpline.html" aria-current="page">Helpline</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+  <div class="header-auth">
+    <a href="login.html" class="btn-login">Login</a>
+    <a href="signup.html" class="btn-signup">Sign up</a>
+  </div>
+  <select id="langSwitcher">
+    <option value="en">English</option>
+    <option value="hi">हिंदी</option>
+    <option value="mr">मराठी</option>
+  </select>
+  <div id="accessibilityBar"></div>
+</div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <p class="eyebrow">Helpline Contacts</p>
+          <h1>Get help and report fraud</h1>
+          <p class="section__lead">
+            Tell us what happened and we'll point you to the right helpline.
+            Every number shown is pulled from our verified directory — never
+            typed in by hand.
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           QUESTIONNAIRE
+           Fetches scam types from GET /api/helpline/scam-types
+           Submits to POST /api/helpline/submit
+           ===================================================== -->
+      <section class="section">
+        <div class="container">
+          <h2>What happened to you?</h2>
+          <form id="helplineForm" class="helpline-form">
+            <div>
+              <label for="scamType">Type of scam</label>
+              <select id="scamType" name="scam_type_id" required>
+                <option value="" disabled selected>Loading scam types…</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="details">Briefly describe what happened (optional)</label>
+              <textarea
+                id="details"
+                name="additional_details"
+                placeholder="e.g. Received a call claiming to be my bank asking for OTP"
+              ></textarea>
+            </div>
+
+            <div class="checkbox-row">
+              <input type="checkbox" id="moneyLost" name="money_lost" />
+              <label for="moneyLost">I lost money / made a payment</label>
+            </div>
+
+            <div id="amountLostWrapper" class="hidden">
+              <label for="amountLostInput">Approximate amount lost (₹, optional)</label>
+              <input
+                type="number"
+                id="amountLostInput"
+                name="amount_lost"
+                min="0"
+                step="1"
+                placeholder="Enter amount"
+              />
+            </div>
+
+            <button type="submit" class="helpline-submit-btn" id="submitBtn">
+              Find my helpline
+            </button>
+            <p class="form-status" id="formStatus"></p>
+          </form>
+
+          <div id="helplineResult" class="hidden" aria-live="polite">
+            <div id="urgentBanner" class="urgent-banner hidden">
+              Call <strong>1930</strong> right away — quick reporting improves
+              the chance of freezing the fraudulent transaction.
+            </div>
+            <h3>Recommended for you</h3>
+            <div class="card-grid" id="recommendedCards"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           FULL DIRECTORY (footer-style resource grid)
+           Fetches GET /api/helpline/resources, grouped by category
+           ===================================================== -->
+      <section class="section section--alt" data-source="/api/helpline/resources">
+        <div class="container">
+          <h2>Full helpline directory</h2>
+          <p class="section__lead">
+            Cyber crime, bank, and general consumer helplines in one place.
+          </p>
+          <div id="resourceDirectory">
+            <p class="form-status">Loading directory…</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>ScamGuard — scam awareness &amp; cyber-fraud education.</p>
+        <p>Educational information only. Always verify with official sources.</p>
+      </div>
+    </footer>
+
+    <script src="accessibility.js"></script>
+    <script src="animations.js"></script>
+    <script src="helpline.js"></script>
+      <script src="site-translate.js"></script>
+    <script src="sos-button.js"></script>
+  </body>
+</html>

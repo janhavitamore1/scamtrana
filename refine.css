@@ -1,0 +1,361 @@
+/* ============================================================
+   SCAMTRANA — refine.css
+   Load LAST on every page:  <link rel="stylesheet" href="refine.css" />
+
+   What this file does
+   1. Home: removes the boxed-card look (open layout, whitespace + thin rules)
+   2. (removed) old CSS pause-symbol graphic
+   3. Smoothness: only transform/opacity are animated (GPU), long
+      infinite paint-heavy loops are removed, one shared easing curve
+   4. Alerts: calmer live dot, smoother ticker, staggered card entrance
+   5. Consistent spacing rhythm and alignment
+   ============================================================ */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);   /* "butter" easing */
+  --ease-io:  cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 0.25s;
+  --t-med: 0.5s;
+  --deep-teal: #0f5f5d;
+  --teal: #159895;
+  --teal-soft: #e6f6f5;
+  --rule: rgba(21, 152, 149, 0.22);
+  --space-section: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+html { scroll-behavior: smooth; }
+
+/* ---------- Kill the heavy always-on loops (main source of jank) ---------- */
+.hero.scamtrana-aurora::after,               /* blurred aurora      */
+.hero.scamtrana-spotlight::before {          /* mouse spotlight     */
+  animation: none !important;
+  display: none !important;
+}
+
+html:has(.hero__lead) {
+  background: linear-gradient(180deg, #f4fbfa 0%, #ffffff 35%, #ffffff 70%, #f4fbfa 100%) !important;
+}
+
+body:has(.hero__lead) main h1 {
+  animation: none !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: var(--deep-teal) !important;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+body:has(.hero__lead) main h2::after {
+  animation: none !important;
+  width: 48px;
+  height: 3px;
+  margin-top: 14px;
+}
+
+.eyebrow::before,
+.purpose-story__number,
+.pause-step span { animation: none !important; }
+
+/* ---------- Spacing rhythm + alignment (home) ---------- */
+body:has(.hero__lead) main .section {
+  padding-block: var(--space-section);
+}
+body:has(.hero__lead) main .section + .section {
+  border-top: 1px solid var(--rule) !important;   /* thin divider instead of boxes */
+}
+body:has(.hero__lead) main .section h2 {
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6em;
+  max-width: 22ch;
+}
+body:has(.hero__lead) main .section p,
+body:has(.hero__lead) main .section__lead {
+  max-width: 62ch;
+}
+body:has(.hero__lead) main .eyebrow {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* ---------- Hero ---------- */
+.hero { padding-block: clamp(3.5rem, 9vw, 7rem) clamp(3rem, 7vw, 5rem); }
+.hero__lead { font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 52ch; }
+
+/* The "idea" box becomes a quiet pull-quote, not a card */
+.hero__thought {
+  background: none !important;
+  border: 0 !important;
+  border-left: 3px solid var(--teal) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0.25rem 0 0.25rem 1.5rem !important;
+  margin-top: 2.25rem;
+  max-width: 56ch;
+  transform: none !important;
+}
+.hero__thought-label { display: block; margin-bottom: 0.5rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; }
+.hero__thought strong { display: block; margin-top: 0.75rem; }
+
+/* (The old CSS-drawn 'pause' symbol and chip were removed — the hero now
+   uses hero-shield.svg inside .hero__grid instead.) */
+
+/* ---------- Open layout: remove the box look on home ---------- */
+.pause-card, .pause-step, .story-card, .quickcheck, .livestats__item {
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  transform: none !important;
+}
+.pause-card, .quickcheck { padding: 0 !important; }
+
+/* Pause steps: columns separated by a top rule, number as small label */
+.pause-sequence { gap: clamp(1.5rem, 3vw, 2.5rem) !important; }
+.pause-step {
+  padding: 1.25rem 0 0 !important;
+  border-top: 2px solid var(--teal) !important;
+}
+.pause-step span { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem; }
+.pause-step h3 { margin-bottom: 0.4rem; }
+
+/* Story: quote panel becomes an open column with one left rule */
+.story-layout { align-items: start !important; gap: clamp(2rem, 5vw, 4.5rem) !important; }
+.story-card { padding: 0 0 0 clamp(1.25rem, 3vw, 2rem) !important; border-left: 3px solid var(--teal) !important; }
+.story-card__label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
+.story-card ul { padding-left: 1.1rem; margin: 0.5rem 0 1.25rem; }
+.story-card li { margin-bottom: 0.4rem; }
+.story-card__divider { display: none; }
+
+/* Quick link check: input row only, no outer frame */
+.quickcheck__row { align-items: stretch; }
+.quickcheck__row input {
+  flex: 1 1 280px;
+  min-width: 0;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--rule);
+  border-radius: 12px;
+  background: #fff;
+  font: inherit;
+  transition: border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+.quickcheck__row input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(21, 152, 149, 0.15);
+}
+
+/* Wisdom notes: three columns split by hairlines */
+.wisdom-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--rule);
+}
+.wisdom-notes article { padding: 1.5rem clamp(1rem, 2.5vw, 2rem) 0 0; }
+.wisdom-notes article + article { padding-left: clamp(1rem, 2.5vw, 2rem); border-left: 1px solid var(--rule); }
+.wisdom-notes span { display: block; font-size: 0.85rem; font-weight: 700; color: var(--teal); margin-bottom: 0.4rem; }
+.wisdom-quote { font-family: var(--font-display); font-size: clamp(1.3rem, 2.6vw, 1.9rem); line-height: 1.35; max-width: 30ch; }
+
+/* Live stats: a single row divided by hairlines */
+.livestats__grid { gap: 0 !important; border-block: 1px solid var(--rule); }
+.livestats__item { padding: 1.5rem clamp(1rem, 2vw, 1.75rem) !important; text-align: left !important; }
+.livestats__item + .livestats__item { border-left: 1px solid var(--rule) !important; }
+.livestats__label { display: block; font-size: 0.85rem; margin-bottom: 0.35rem; }
+.livestats__item strong { font-family: var(--font-display); font-size: clamp(1.2rem, 2.2vw, 1.6rem); }
+
+/* Quiz stays a focused panel but lighter */
+.quiz { max-width: 720px; }
+.quiz__message {
+  margin: 1rem 0 1.5rem;
+  padding: 0 0 0 1.25rem;
+  border-left: 3px solid var(--teal);
+  font-size: 1.1rem;
+}
+
+/* Emergency panel keeps its emphasis, calmly */
+.sos-panel__inner { align-items: center; gap: clamp(1.5rem, 4vw, 3rem); }
+
+@media (max-width: 800px) {
+  .wisdom-notes { grid-template-columns: 1fr; }
+  .wisdom-notes article + article { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); margin-top: 1.5rem; }
+  .livestats__item + .livestats__item { border-left: 0 !important; border-top: 1px solid var(--rule) !important; }
+}
+
+/* ---------- Smooth scroll-reveal (opacity + small rise only) ---------- */
+@supports (animation-timeline: view()) {
+  main .section .container > *,
+  .pause-step {
+    animation: stReveal var(--ease-out) both !important;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+@keyframes stReveal {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Buttons: one consistent, smooth response ---------- */
+.btn, button {
+  transition: transform var(--t-fast) var(--ease-out),
+              background-color var(--t-fast) var(--ease-out),
+              border-color var(--t-fast) var(--ease-out),
+              color var(--t-fast) var(--ease-out),
+              opacity var(--t-fast) var(--ease-out);
+}
+.btn:hover { transform: translate3d(0, -2px, 0); box-shadow: none; }
+.btn:active { transform: translate3d(0, 0, 0) scale(0.98); }
+.btn--primary:hover { box-shadow: 0 8px 20px rgba(21, 152, 149, 0.28); }
+
+.site-nav a { transition: color var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out); }
+
+/* ============================================================
+   ALERTS PAGE
+   ============================================================ */
+
+/* Live dot: static dot + one ring that scales and fades (transform/opacity only) */
+.live { position: relative; }
+.live::before { animation: none !important; box-shadow: none !important; }
+.live::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-top: -0.35rem;
+  border-radius: 50%;
+  background: #ff5252;
+  opacity: 0.6;
+  transform: scale(1);
+  animation: stLiveRing 2s var(--ease-out) infinite;
+  pointer-events: none;
+}
+@keyframes stLiveRing {
+  to { transform: scale(2.8); opacity: 0; }
+}
+
+/* Ticker: composited, slower, no stutter */
+.ticker div { will-change: transform; animation-duration: 80s !important; }
+
+/* Aligned header strip */
+.threat { align-items: center; row-gap: 0.4rem; }
+.al-quote { max-width: 72ch; border-radius: 0 12px 12px 0; box-shadow: none !important; }
+
+/* Filter chips */
+.chips { gap: 0.6rem; margin-bottom: 1.75rem; }
+.chip {
+  transition: background-color var(--t-fast) var(--ease-out),
+              color var(--t-fast) var(--ease-out),
+              border-color var(--t-fast) var(--ease-out),
+              transform var(--t-fast) var(--ease-out);
+}
+.chip:hover { transform: translate3d(0, -1px, 0); }
+.chip:active { transform: scale(0.97); }
+
+/* Alert cards: flatter, aligned grid, hover changes only border + tiny rise */
+.card-grid { gap: clamp(1rem, 2vw, 1.5rem); align-items: stretch; }
+body .alert-card {
+  box-shadow: none;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: transform var(--t-med) var(--ease-out), border-color var(--t-med) var(--ease-out);
+  animation: stCardIn 0.6s var(--ease-out) both;
+}
+body .alert-card:hover { transform: translate3d(0, -3px, 0); box-shadow: none; border-color: rgba(21, 152, 149, 0.55); }
+body .alert-card--hero { border: 1.5px solid var(--al-red, #c62828); border-radius: 16px; }
+.card-grid > *:nth-child(1) { animation-delay: 0.03s; }
+.card-grid > *:nth-child(2) { animation-delay: 0.08s; }
+.card-grid > *:nth-child(3) { animation-delay: 0.13s; }
+.card-grid > *:nth-child(4) { animation-delay: 0.18s; }
+.card-grid > *:nth-child(5) { animation-delay: 0.23s; }
+.card-grid > *:nth-child(n+6) { animation-delay: 0.28s; }
+@keyframes stCardIn {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+.al-acts a { transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out); }
+
+/* Report box: open, not a dashed frame */
+body .report { border: 1px solid var(--border); border-radius: 16px; box-shadow: none; max-width: 720px; }
+
+/* Bottom SOS bar: tidy and readable */
+.sos { font-size: 0.95rem; line-height: 1.4; padding: 0.7rem 1rem; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero__inner::before, .live::after, .ticker div, .alert-card,
+  main .section .container > *, .pause-step { animation: none !important; }
+}
+
+
+/* ============================================================
+   FIXES  (dotted background, Sign Up button, quiz spacing)
+   ============================================================ */
+
+/* ---------- 1. Dotted theme is back — now smooth ----------
+   Old version animated background-position (repaints every frame = jank).
+   This one moves a bigger layer with transform by exactly one dot-tile,
+   so the loop is seamless and runs on the GPU. */
+body:has(.hero__lead)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  animation: none;
+  background:
+    radial-gradient(30% 35% at 15% 20%, rgba(21,152,149,0.16), transparent 70%),
+    radial-gradient(28% 32% at 85% 25%, rgba(120,190,255,0.16), transparent 70%),
+    radial-gradient(32% 36% at 70% 80%, rgba(94,201,196,0.16), transparent 70%),
+    radial-gradient(25% 30% at 10% 85%, rgba(255,200,160,0.12), transparent 70%);
+}
+body:has(.hero__lead)::after {
+  content: "";
+  position: fixed;
+  inset: -56px;                       /* 2 tiles of overscan for the loop */
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(21,152,149,0.20) 1.3px, transparent 1.7px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+          mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+  animation: stDots 14s linear infinite;
+  will-change: transform;
+}
+@keyframes stDots {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(28px, 28px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(.hero__lead)::after { animation: none; }
+}
+
+/* ---------- 2. Sign Up button in the nav ----------
+   Was: slate-blue box (clashed with the teal theme) + hover background +
+   my underline stacked on top of it. Now: one clean teal pill. */
+ /* no underline on a filled pill */
+
+/* ---------- 3. Home quiz: proper spacing between every part ---------- */
+.quiz { display: flex; flex-direction: column; gap: 1.25rem; }
+.quiz__progress { margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--teal); }
+.quiz__message { margin: 0 !important; }
+.quiz__choices { margin-top: 0.25rem; gap: 1rem !important; }
+.quiz__choices .btn { width: 100%; justify-content: center; text-align: center; padding: 0.95rem 1.25rem; }
+.quiz__feedback {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--teal);
+  background: var(--teal-soft);
+  border-radius: 0 12px 12px 0;
+}
+.quiz__feedback p { margin: 0 0 0.4rem; }
+.quiz__feedback p:last-child { margin-bottom: 0; }
+#quizNext { align-self: flex-start; margin-top: 0.5rem; padding: 0.9rem 1.75rem; }

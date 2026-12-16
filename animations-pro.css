@@ -1,0 +1,173 @@
+/* ============================================================
+   SCAMTRANA — animations-pro.css
+   Curated "next level" effects — trimmed to what actually looks
+   good on a calm, trustworthy scam-safety site, using YOUR real
+   color tokens from index.css (--accent, --bg, --surface, etc.)
+   instead of random colors. Load AFTER animations.css.
+
+   Included (use sparingly — hero + 1-2 buttons, not everywhere):
+     1. Cursor spotlight       .scamtrana-spotlight
+     2. Aurora background      .scamtrana-aurora
+     3. Glass cards            .scamtrana-glass
+     4. Magnetic buttons       .scamtrana-magnetic
+     5. Scrolling alert ticker .scamtrana-ticker
+     6. Page loader            .scamtrana-loader
+
+   Deliberately left out: 3D tilt cards and letter-by-letter text
+   reveal. Both look flashy in isolation but read as "trying too
+   hard" once repeated across every card/heading on a site meant
+   to feel calm and trustworthy for senior citizens — skip them.
+   ============================================================ */
+
+/* ---------- 1. Cursor-following glow (spotlight) ---------- */
+/* animations-pro.js sets --mx / --my (0-100%) on mousemove.
+   Use on ONE section only — your hero. */
+.scamtrana-spotlight {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.scamtrana-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    600px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.14),
+    transparent 40%
+  );
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.scamtrana-spotlight > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- 2. Animated aurora background ---------- */
+/* Recolored to your actual palette (--accent / --accent-soft
+   from index.css) instead of an unrelated teal/orange, so it
+   sits naturally on top of --bg or --surface. Hero only. */
+.scamtrana-aurora {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.scamtrana-aurora::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  background:
+    radial-gradient(35% 45% at 20% 30%, color-mix(in srgb, var(--accent, #4f6d8c) 35%, transparent), transparent 70%),
+    radial-gradient(30% 40% at 80% 20%, color-mix(in srgb, var(--accent, #4f6d8c) 22%, transparent), transparent 70%),
+    radial-gradient(40% 50% at 50% 80%, var(--accent-soft, #eef2f6), transparent 70%);
+  filter: blur(40px);
+  animation: scamtranaAuroraDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes scamtranaAuroraDrift {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+  50%  { transform: translate(3%, -2%) rotate(6deg) scale(1.08); }
+  100% { transform: translate(-3%, 2%) rotate(-4deg) scale(1.04); }
+}
+
+/* ---------- 3. Glassmorphism cards ---------- */
+/* Subtle, calm — fine to use on several cards, unlike tilt. */
+.scamtrana-glass {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 32px rgba(43, 43, 43, 0.10);
+}
+
+body.scamtrana-high-contrast .scamtrana-glass {
+  background: #000;
+  backdrop-filter: none;
+  border: 2px solid #fff;
+}
+
+/* ---------- 4. Magnetic buttons ---------- */
+/* Use on 1-2 primary CTAs only (e.g. "Report a Scam"),
+   not every button on the page. */
+.scamtrana-magnetic {
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+/* ---------- 5. Scrolling scam-alert ticker ---------- */
+.scamtrana-ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--accent, #4f6d8c);
+  color: #fff;
+  padding: 0.6rem 0;
+  position: relative;
+}
+
+.scamtrana-ticker__track {
+  display: inline-block;
+  padding-left: 100%;
+  animation: scamtranaTickerScroll 28s linear infinite;
+}
+
+.scamtrana-ticker__track span {
+  margin-right: 3rem;
+  font-weight: 600;
+}
+
+@keyframes scamtranaTickerScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-100%); }
+}
+
+.scamtrana-ticker:hover .scamtrana-ticker__track {
+  animation-play-state: paused;
+}
+
+/* ---------- 6. Loading / route-transition overlay ---------- */
+.scamtrana-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg, #fafaf9);
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.scamtrana-loader.scamtrana-loader-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.scamtrana-loader__ring {
+  width: 56px;
+  height: 56px;
+  border: 5px solid var(--accent-soft, #eef2f6);
+  border-top-color: var(--accent, #4f6d8c);
+  border-radius: 50%;
+  animation: scamtranaSpin 0.8s linear infinite;
+}
+
+@keyframes scamtranaSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Reduced motion: kill the fancy stuff, keep it usable ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .scamtrana-aurora::after,
+  .scamtrana-ticker__track,
+  .scamtrana-loader__ring {
+    animation: none !important;
+  }
+}

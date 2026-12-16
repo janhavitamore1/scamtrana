@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up — Scamtrana</title>
+    <meta name="theme-color" content="#fafaf9" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="polish.css"/>
+  <link rel="stylesheet" href="enhance.css"/>
+  <link rel="stylesheet" href="animations.css"/>
+  <link rel="stylesheet" href="animations-pro.css"/>
+<link rel="stylesheet" href="accessibility.css"/>
+<link rel="stylesheet" href="refine.css"/>
+<link rel="stylesheet" href="effects.css"/>
+<link rel="stylesheet" href="header-update.css" />
+
+    <style>
+      /* Minimal auth-form styling, reusing the site's color/font system.
+         If index.css already defines similar classes, these are harmless
+         since they're scoped under .auth-card. */
+      .auth-section {
+        display: flex;
+        justify-content: center;
+        padding: 64px 16px;
+      }
+      .auth-card {
+        width: 100%;
+        max-width: 420px;
+        background: #fff;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        padding: 32px;
+      }
+      .auth-card h1 {
+        margin-bottom: 8px;
+      }
+      .auth-card p.auth-sub {
+        margin-bottom: 24px;
+        color: #666;
+      }
+      .auth-field {
+        margin-bottom: 16px;
+        display: flex;
+        flex-direction: column;
+      }
+      .auth-field label {
+        margin-bottom: 6px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .auth-field input {
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 1rem;
+      }
+      .auth-error {
+        color: #c0392b;
+        margin-bottom: 12px;
+        font-size: 0.9rem;
+        display: none;
+      }
+      .auth-switch {
+        margin-top: 20px;
+        font-size: 0.9rem;
+        text-align: center;
+      }
+      #signupBtn {
+        width: 100%;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a href="index.html" aria-label="ScamGuard home">
+          <img src="logo.png" alt="ScamGuard logo" class="site-logo" />
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="detector.html">Scam Detector</a></li>
+            <li><a href="alerts.html">Scam Alerts</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="awareness.html">Awareness</a></li>
+            <li><a href="helpline.html">Helpline</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+  <div class="header-auth">
+    <a href="login.html" class="btn-login">Login</a>
+    <a href="signup.html" class="btn-signup">Sign up</a>
+  </div>
+  <select id="langSwitcher">
+    <option value="en">English</option>
+    <option value="hi">हिंदी</option>
+    <option value="mr">मराठी</option>
+  </select>
+  <div id="accessibilityBar"></div>
+</div>
+    </header>
+
+    <main>
+      <section class="auth-section">
+        <div class="auth-card">
+          <h1>Create your account</h1>
+          <p class="auth-sub">Join Scamtrana to report scams and get alerts.</p>
+
+          <p class="auth-error" id="signupError"></p>
+
+          <form id="signupForm">
+            <div class="auth-field">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+            <div class="auth-field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+            <div class="auth-field">
+              <label for="password">Password</label>
+              <input type="password" id="password" name="password" required minlength="4" />
+            </div>
+            <button type="submit" class="btn btn--primary" id="signupBtn">
+              Sign Up
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Already have an account? <a href="login.html">Log in</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>ScamGuard — scam awareness &amp; cyber-fraud education.</p>
+        <p>Educational information only. Always verify with official sources.</p>
+      </div>
+    </footer>
+
+    <script src="auth.js"></script>
+  <script src="accessibility.js"></script>
+  <script src="animations.js"></script>
+      <script src="site-translate.js"></script>
+    <script src="sos-button.js"></script>
+  </body>
+</html>

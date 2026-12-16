@@ -1,0 +1,641 @@
+/* ==========================================================================
+   ScamTrana — polish.css
+   Loads AFTER index.css (and after each page's inline <style>).
+   Does not edit anyone's existing file. It only layers on top, using the
+   same teal palette, Sora + Inter fonts and mint gradients already in use.
+
+   What this file does
+   1. Makes every page use the teal theme (not just Home / Awareness)
+   2. Fixes header, footer, hero and section alignment
+   3. Styles Detector, Helpline, Alerts, News, Login and Sign Up
+   4. Adds a few effects: scroll progress bar, focus glows, result reveals
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Theme tokens — one switch that turns the slate-blue pages teal
+   -------------------------------------------------------------------------- */
+:root {
+  --bg: #f7fcfb;
+  --surface-alt: #f0faf9;
+  --text: #243b3b;
+  --text-muted: #5a6d6d;
+  --border: #dbe9e7;
+
+  --accent: #159895;
+  --accent-hover: #137c79;
+  --accent-soft: #e6f6f4;
+
+  --teal-300: #57c5b6;
+  --teal-700: #146e6c;
+  --teal-900: #123f40;
+  --deep: #173f43;
+
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(18, 63, 64, 0.04), 0 10px 30px rgba(21, 152, 149, 0.08);
+  --shadow-lift: 0 18px 40px rgba(21, 152, 149, 0.16);
+  --ring: 0 0 0 4px rgba(21, 152, 149, 0.16);
+}
+
+html { scroll-behavior: smooth; }
+::selection { background: rgba(21, 152, 149, 0.22); }
+
+h1, h2, h3, h4 { color: var(--teal-900); }
+a { color: var(--teal-700); }
+
+:focus-visible {
+  outline: 3px solid rgba(21, 152, 149, 0.5);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+    background-color 0.18s ease, border-color 0.18s ease;
+}
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 8px 20px rgba(21, 152, 149, 0.22);
+}
+.btn--primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(21, 152, 149, 0.3);
+}
+.btn:active { transform: translateY(0); }
+.btn--ghost { color: var(--teal-700); background: #fff; }
+.btn--ghost:hover { border-color: var(--accent); background: var(--accent-soft); }
+.btn:disabled, .btn[aria-busy="true"] { opacity: 0.65; cursor: progress; transform: none; }
+
+/* --------------------------------------------------------------------------
+   3. Header — sticky, one tidy row, logo scaled down, scroll progress line
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.site-header__inner {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 0.55rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.site-brand, .site-header__inner > a:first-child { display: flex; align-items: center; flex-shrink: 0; }
+.site-logo { height: 52px; width: auto; }
+
+.site-nav { flex: 1; min-width: 0; }
+.site-nav ul { justify-content: center; gap: 0.15rem; }
+.site-nav a {
+  padding: 0.5rem 0.8rem;
+  font-size: 0.92rem;
+  border-radius: 10px;
+  color: var(--text-muted);
+}
+.site-nav a:hover, .site-nav a[aria-current="page"] {
+  color: var(--teal-700);
+  background: var(--accent-soft);
+}
+/* Sign Up reads as the main action in the nav */
+
+
+
+
+#langSwitcher {
+  flex-shrink: 0;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+#langSwitcher:focus { border-color: var(--accent); box-shadow: var(--ring); outline: none; }
+#accessibilityBar { flex-shrink: 0; }
+
+/* Scroll progress line (modern browsers; harmless elsewhere) */
+@supports (animation-timeline: scroll()) {
+  .site-header::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--teal-300));
+    transform-origin: 0 50%;
+    animation: stProgress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes stProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (max-width: 980px) {
+  .site-header__inner { flex-wrap: wrap; }
+  .site-nav { order: 3; flex-basis: 100%; }
+  .site-nav ul {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 0.2rem;
+  }
+  .site-nav ul::-webkit-scrollbar { display: none; }
+  .site-nav a { white-space: nowrap; }
+  .site-logo { height: 44px; }
+}
+
+/* --------------------------------------------------------------------------
+   4. Footer (had no styles at all)
+   -------------------------------------------------------------------------- */
+.site-footer {
+  position: relative;
+  padding: 2.5rem 0 2.75rem;
+  background: var(--deep);
+  color: #cfe5e3;
+  text-align: center;
+  font-size: 0.92rem;
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--teal-300), var(--accent));
+}
+.site-footer .container { display: grid; gap: 0.35rem; }
+.site-footer p { margin: 0; color: #b8d3d1; }
+.site-footer p:first-child { color: #fff; font-family: var(--font-display); font-weight: 600; }
+.site-footer a { color: #8fe0d6; }
+
+/* --------------------------------------------------------------------------
+   5. Section rhythm + page intro (all inner pages)
+   -------------------------------------------------------------------------- */
+.section { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.section--alt { background: var(--surface-alt); }
+.section__lead { color: var(--text-muted); }
+
+/* First section of every inner page gets the same mint glow as Awareness */
+body:not(:has(.hero__lead)):not(:has(.awareness-hero)) main > .section:first-of-type {
+  background:
+    radial-gradient(circle at 85% 0%, rgba(87, 197, 182, 0.2), transparent 40%),
+    linear-gradient(135deg, #eefcfb 0%, #ffffff 55%, #f0faf9 100%);
+}
+main > .section:first-of-type:has(+ .section) { padding-bottom: 1.75rem; }
+
+/* --------------------------------------------------------------------------
+   6. Home alignment fixes
+   -------------------------------------------------------------------------- */
+/* Hero text was centred in a 720px column while every other section starts at
+   the 1080px container edge. Pin its left edge to the container edge. */
+.hero .hero__inner {
+  margin-left: max(0px, calc((100% - var(--maxw)) / 2));
+  margin-right: auto;
+}
+
+/* Layout fallbacks for home classes. :where() has zero specificity, so any
+   rule already written in index.css / animations.css still wins. */
+:where(.purpose-story) { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: start; margin-top: 2.5rem; }
+:where(.purpose-story__number) { font-family: var(--font-display); font-size: clamp(3.5rem, 8vw, 6rem); font-weight: 800; line-height: 1; }
+:where(.pause-card) { padding: clamp(1.5rem, 4vw, 2.75rem); }
+:where(.pause-sequence) { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+:where(.pause-step) { padding: 1.5rem; }
+:where(.story-layout) { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 3rem; align-items: center; }
+:where(.story-card) { padding: clamp(1.4rem, 3vw, 2.25rem); }
+:where(.story-card__divider) { height: 1px; margin: 1.25rem 0; background: var(--border); }
+:where(.livestats__grid) { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
+:where(.livestats__item) { padding: 1.5rem; text-align: center; }
+:where(.quickcheck) { padding: clamp(1.4rem, 3vw, 2.25rem); }
+:where(.quickcheck__row) { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+:where(.quiz__choices) { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+:where(.family-layout) { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+:where(.sos-panel__actions) { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+:where(.scamtrana-ticker) { overflow: hidden; background: var(--deep); color: #d7ecea; white-space: nowrap; padding: 0.55rem 0; font-size: 0.9rem; }
+:where(.scamtrana-ticker__track) { display: inline-flex; gap: 3rem; padding-left: 100%; animation: stTicker 60s linear infinite; }
+:where(.scamtrana-ticker):hover :where(.scamtrana-ticker__track) { animation-play-state: paused; }
+@keyframes stTicker { to { transform: translateX(-100%); } }
+
+@media (max-width: 800px) {
+  :where(.story-layout), :where(.family-layout), :where(.purpose-story), :where(.quiz__choices) { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+
+/* --------------------------------------------------------------------------
+   7. Scam Detector
+   -------------------------------------------------------------------------- */
+body .detector-form {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 0.75rem;
+  max-width: 860px;
+  margin-top: 1.75rem;
+  padding: 1.6rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(21, 152, 149, 0.1);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+body .detector-form::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--teal-300));
+}
+body .detector-form:focus-within {
+  border-color: rgba(21, 152, 149, 0.45);
+  box-shadow: 0 24px 60px rgba(21, 152, 149, 0.18);
+}
+body .detector-form label { margin: 0.25rem 0 0; }
+
+body .detector-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+  padding: 1rem 1.1rem;
+  font: inherit;
+  line-height: 1.65;
+  color: var(--text);
+  background: #fbfefd;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+body .detector-form textarea::placeholder { color: #93a8a6; }
+body .detector-form textarea:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--accent);
+  box-shadow: var(--ring);
+}
+body .detector-form__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.25rem; }
+body #checkBtn { min-width: 160px; }
+
+/* Results */
+body .results { max-width: 860px; margin-top: 1.75rem; }
+body .result-card {
+  position: relative;
+  padding: 1.15rem 1.35rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left-width: 6px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  animation: stResultIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+body .result-card:nth-child(2) { animation-delay: 0.06s; }
+body .result-card:nth-child(3) { animation-delay: 0.12s; }
+body .result-card:nth-child(n + 4) { animation-delay: 0.18s; }
+body .result-card--high   { border-left-color: #d95d5d; background: linear-gradient(90deg, #fff5f5, #fff 45%); }
+body .result-card--medium { border-left-color: #d9962b; background: linear-gradient(90deg, #fffaf0, #fff 45%); }
+body .result-card--low    { border-left-color: #25a879; background: linear-gradient(90deg, #f1fbf6, #fff 45%); }
+body .result-card h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; color: var(--teal-900); }
+body .result-card ul { color: var(--text-muted); }
+body .result-card li { margin-bottom: 0.25rem; }
+body .score-badge { margin-left: 0; font-size: 0.8rem; }
+body .result-card--high .score-badge   { background: var(--risk-high-bg);    color: var(--risk-high-text); }
+body .result-card--medium .score-badge { background: var(--risk-caution-bg); color: var(--risk-caution-text); }
+body .result-card--low .score-badge    { background: var(--risk-safe-bg);    color: var(--risk-safe-text); }
+@keyframes stResultIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* --------------------------------------------------------------------------
+   8. Helpline
+   -------------------------------------------------------------------------- */
+body .helpline-form {
+  position: relative;
+  overflow: hidden;
+  max-width: 720px;
+  margin-top: 1.25rem;
+  padding: 1.75rem;
+  gap: 1.15rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(21, 152, 149, 0.1);
+}
+body .helpline-form::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--teal-300));
+}
+body .helpline-form label { color: var(--teal-900); font-size: 0.95rem; }
+
+body .helpline-form select,
+body .helpline-form textarea,
+body .helpline-form input[type="number"] {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  font: inherit;
+  color: var(--text);
+  background-color: #fbfefd;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+body .helpline-form select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23159895' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 18px;
+  cursor: pointer;
+}
+body .helpline-form select:focus,
+body .helpline-form textarea:focus,
+body .helpline-form input[type="number"]:focus {
+  outline: none;
+  background-color: #fff;
+  border-color: var(--accent);
+  box-shadow: var(--ring);
+}
+body .helpline-form textarea { min-height: 110px; }
+
+body .helpline-form .checkbox-row {
+  padding: 0.8rem 1rem;
+  background: #f3fbfa;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+body .helpline-form .checkbox-row:hover,
+body .helpline-form .checkbox-row:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+body .helpline-form .checkbox-row input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); flex-shrink: 0; }
+body .helpline-form .checkbox-row label { cursor: pointer; flex: 1; }
+body #amountLostWrapper:not(.hidden) { animation: stResultIn 0.3s ease both; }
+
+body .helpline-submit-btn {
+  padding: 0.85rem 1.75rem;
+  background: linear-gradient(135deg, var(--accent), #1aa9a5);
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(21, 152, 149, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+body .helpline-submit-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(21, 152, 149, 0.36); }
+body .form-status { margin: 0; min-height: 1.2em; color: var(--text-muted); }
+
+/* Result area */
+body #helplineResult { max-width: none; margin-top: 2rem; }
+body #helplineResult:not(.hidden) { animation: stResultIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+body #helplineResult h3 { margin-bottom: 1rem; }
+
+body .urgent-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.15rem;
+  background: linear-gradient(90deg, #fff1f1, #fff);
+  border: 1px solid #f3b9b9;
+  border-left: 6px solid #d95d5d;
+  border-radius: 14px;
+  color: #8f2f2f;
+  font-weight: 600;
+}
+body .urgent-banner::before {
+  content: "!";
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #d95d5d;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  animation: stAlertPulse 1.6s ease-out 3;
+}
+body .urgent-banner strong { font-family: var(--font-display); font-size: 1.15rem; }
+body .urgent-banner.hidden { display: none; }
+@keyframes stAlertPulse { 0% { box-shadow: 0 0 0 0 rgba(217, 93, 93, 0.5); } 100% { box-shadow: 0 0 0 14px rgba(217, 93, 93, 0); } }
+
+/* Directory + recommended cards. The JS-rendered markup isn't visible to this
+   file, so these selectors target the containers and any child inside them. */
+body #recommendedCards > *,
+body #resourceDirectory .card-grid > *,
+body #resourceDirectory .contact-card,
+body #resourceDirectory .resource-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.35rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+body #recommendedCards > *:hover,
+body #resourceDirectory .card-grid > *:hover,
+body #resourceDirectory .contact-card:hover,
+body #resourceDirectory .resource-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(21, 152, 149, 0.45);
+  box-shadow: var(--shadow-lift);
+}
+body #recommendedCards > *:first-child { border-color: rgba(21, 152, 149, 0.5); background: linear-gradient(160deg, #effbf9, #fff 60%); }
+body #recommendedCards h3, body #resourceDirectory .card-grid h3, body #resourceDirectory .card-grid h4 { margin-bottom: 0.4rem; color: var(--teal-900); }
+body #recommendedCards p, body #resourceDirectory .card-grid p { color: var(--text-muted); font-size: 0.95rem; }
+
+body .contact-number {
+  display: inline-block;
+  margin: 0.15rem 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-hover);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+body a.contact-number:hover { text-decoration: underline; text-underline-offset: 4px; }
+body .contact-number.unverified { font-family: var(--font-body); font-size: 1rem; font-weight: 500; }
+body #resourceDirectory a[href^="tel:"]:not(.contact-number) {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--teal-700);
+  font-weight: 700;
+  text-decoration: none;
+}
+body #resourceDirectory a[href^="tel:"]:not(.contact-number):hover { background: var(--accent); color: #fff; }
+
+body .category-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 2.5rem 0 1rem;
+  font-size: 1.25rem;
+}
+body .category-heading:first-child { margin-top: 0; }
+body .category-heading::before {
+  content: "";
+  width: 6px;
+  height: 1.3em;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent), var(--teal-300));
+}
+
+/* --------------------------------------------------------------------------
+   9. Scam Alerts (red stays for danger; interactive controls go teal)
+   -------------------------------------------------------------------------- */
+body .chips { gap: 0.55rem; margin-bottom: 1.5rem; }
+body .chip {
+  padding: 0.4rem 1rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+body .chip:hover { border-color: var(--accent); color: var(--teal-700); transform: translateY(-1px); }
+body .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+body .alert-card {
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+body .alert-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); border-color: rgba(21, 152, 149, 0.4); }
+body .alert-card--hero { padding: 1.75rem; border-radius: 20px; background: linear-gradient(160deg, #fff6f6, #fff 55%); }
+body .alert-card h3 { color: var(--teal-900); }
+
+body .al-quote { border-radius: 0 14px 14px 0; box-shadow: var(--shadow); }
+body .threat { padding-inline: max(1.25rem, calc((100% - var(--maxw)) / 2 + 1.25rem)); }
+
+body .report {
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding: 1.75rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+body .report h2 { margin-bottom: 0.25rem; }
+body .report input, body .report select, body .report textarea {
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: #fbfefd;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+body .report input:focus, body .report select:focus, body .report textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--ring);
+  background: #fff;
+}
+body .report button {
+  background: linear-gradient(135deg, var(--accent), #1aa9a5);
+  border-radius: 12px;
+  padding: 0.85rem;
+  box-shadow: 0 10px 24px rgba(21, 152, 149, 0.25);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+body .report button:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(21, 152, 149, 0.34); }
+body .report p { margin: 0; min-height: 1.2em; }
+
+/* The fixed emergency bar covered the footer text */
+body .sos { box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12); }
+body:has(.sos) .site-footer { padding-bottom: 5rem; }
+
+/* --------------------------------------------------------------------------
+   10. News (index.css had `color: red` on story titles)
+   -------------------------------------------------------------------------- */
+body .lead-story {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+body .lead-story::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  background: linear-gradient(180deg, var(--accent), var(--teal-300));
+}
+body .news-list li {
+  border-radius: 14px;
+  padding: 1.15rem 1.35rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+body .news-list li:hover { transform: translateX(4px); border-color: rgba(21, 152, 149, 0.4); box-shadow: var(--shadow); }
+body .news-list h3 { color: var(--teal-900); }
+body .news-list a { color: inherit; text-decoration: none; }
+body .news-list a:hover { color: var(--teal-700); }
+
+/* --------------------------------------------------------------------------
+   11. Login / Sign Up
+   -------------------------------------------------------------------------- */
+body .auth-section {
+  min-height: 65vh;
+  align-items: center;
+  background:
+    radial-gradient(circle at 80% 10%, rgba(87, 197, 182, 0.2), transparent 40%),
+    linear-gradient(135deg, #eefcfb 0%, #ffffff 55%, #f0faf9 100%);
+}
+body .auth-card {
+  position: relative;
+  overflow: hidden;
+  padding: 2.25rem;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(21, 152, 149, 0.14);
+}
+body .auth-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--teal-300));
+}
+body .auth-card p.auth-sub { color: var(--text-muted); }
+body .auth-field label { color: var(--teal-900); }
+body .auth-field input {
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: #fbfefd;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+body .auth-field input:focus { outline: none; border-color: var(--accent); box-shadow: var(--ring); background: #fff; }
+body .auth-error { padding: 0.65rem 0.85rem; background: #fff1f1; border: 1px solid #f3b9b9; border-radius: 10px; }
+
+/* --------------------------------------------------------------------------
+   12. Respect "reduce motion"
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .site-header::after,
+  body .result-card,
+  body #helplineResult,
+  body #amountLostWrapper,
+  body .urgent-banner::before,
+  :where(.scamtrana-ticker__track) { animation: none !important; }
+  .btn, body .alert-card, body .chip, body .news-list li,
+  body #recommendedCards > *, body #resourceDirectory .card-grid > * { transition: none; }
+}

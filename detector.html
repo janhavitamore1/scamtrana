@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scam Detector — ScamTrana</title>
+    <meta
+      name="description"
+      content="Paste a suspicious email, text or message into the ScamGuard Scam Detector to review it for common fraud warning signs."
+    />
+    <meta name="theme-color" content="#fafaf9" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="polish.css"/>
+  <link rel="stylesheet" href="enhance.css"/>
+  <link rel="stylesheet" href="animations.css"/>
+  <link rel="stylesheet" href="animations-pro.css"/>
+<link rel="stylesheet" href="accessibility.css"/>
+<link rel="stylesheet" href="refine.css"/>
+<link rel="stylesheet" href="effects.css"/>
+<link rel="stylesheet" href="header-update.css" />
+
+    <!-- Styles for the results area only -->
+    <style>
+      .results { margin-top: 1.5rem; display: grid; gap: 1rem; }
+      .results[hidden] { display: none; }
+      .result-card {
+        border: 1px solid #d6d3d1;
+        border-left-width: 6px;
+        border-radius: 10px;
+        padding: 1rem 1.25rem;
+        background: #fff;
+      }
+      .result-card--high { border-left-color: #dc2626; }
+      .result-card--medium { border-left-color: #d97706; }
+      .result-card--low { border-left-color: #16a34a; }
+      .result-card h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+      .result-card__domain { color: #57534e; margin: 0 0 0.5rem; word-break: break-all; }
+      .result-card ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+      .score-badge {
+        display: inline-block;
+        padding: 0.15rem 0.6rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        background: #f5f5f4;
+        margin-left: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a href="index.html" aria-label="ScamTrana home">
+          <img src="logo.png" alt="ScamGuard logo" class="site-logo" />
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="detector.html" aria-current="page">Scam Detector</a></li>
+            <li><a href="alerts.html">Scam Alerts</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="awareness.html">Awareness</a></li>
+            <li><a href="helpline.html">Helpline</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+  <div class="header-auth">
+    <a href="login.html" class="btn-login">Login</a>
+    <a href="signup.html" class="btn-signup">Sign up</a>
+  </div>
+  <select id="langSwitcher">
+    <option value="en">English</option>
+    <option value="hi">हिंदी</option>
+    <option value="mr">मराठी</option>
+  </select>
+  <div id="accessibilityBar"></div>
+</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <p class="eyebrow">Scam Detector</p>
+          <h1>Check a suspicious message</h1>
+          <p class="section__lead">
+            Paste the full text of an email, SMS or direct message below. Keep
+            any links and phone numbers in place — they are often where the
+            warning signs are.
+          </p>
+
+          <!-- data-source is the backend route that checks one link -->
+          <form
+            id="detectorForm"
+            class="detector-form"
+            data-source="/api/check-url"
+            aria-label="Scam message checker"
+          >
+            <label for="message" class="eyebrow" style="color: var(--text-muted)">
+              Message text
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Paste the suspicious message here…"
+            ></textarea>
+
+            <div class="detector-form__shot">
+              <label for="shotInput" class="btn btn--ghost" data-tx="shotBtn">Upload screenshot</label>
+              <input type="file" id="shotInput" accept="image/*" hidden />
+              <span id="shotStatus" aria-live="polite"></span>
+            </div>
+
+            <div class="detector-form__actions">
+              <button type="button" id="checkBtn" class="btn btn--primary">Check Now</button>
+              <button type="reset" id="clearBtn" class="btn btn--ghost">Clear</button>
+            </div>
+          </form>
+
+          <!-- Results are filled in by detector.js -->
+          <div id="results" class="results" aria-live="polite" hidden></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>ScamGuard — scam awareness &amp; cyber-fraud education.</p>
+        <p>Educational information only. Always verify with official sources.</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="site-translate.js"></script>
+    <script src="scam-i18n.js"></script>
+    <script src="sos-button.js"></script>
+    <script src="accessibility.js"></script>
+    <script src="animations.js"></script>
+    <script src="detector.js"></script>
+  </body>
+</html>

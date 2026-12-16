@@ -1,0 +1,139 @@
+.page-home .story-section .card,
+.page-home .snapshot-section .card {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.page-home .story-section .card:hover,
+.page-home .snapshot-section .card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(43,43,43,.10);
+}
+/* Make the Home hero match the Awareness hero's teal look */
+.page-home .hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(87, 197, 182, 0.22), transparent 35%),
+    linear-gradient(135deg, #eefcfb 0%, #ffffff 50%, #f0faf9 100%);
+}
+
+.page-home .hero h1 {
+  font-family: "Sora", sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.page-home .hero h1 span {
+  color: #159895;
+}
+
+.page-home .hero p {
+  color: #2b2b2b;
+}
+
+/* Buttons: teal to match Awareness's buttons */
+.page-home .btn--primary {
+  background: #159895;
+  border-color: #159895;
+}
+.page-home .btn--primary:hover {
+  background: #137c79;
+  border-color: #137c79;
+}
+/* ===== Home page font colours (teal, similar to Awareness page) ===== */
+body:has(.hero__lead) main {
+  --text: #21393a;
+  --text-muted: #5a6d6d;
+}
+
+body:has(.hero__lead) main h1,
+body:has(.hero__lead) main h2,
+body:has(.hero__lead) main h3,
+body:has(.hero__lead) main h4 {
+  color: #1b3a3c;
+}
+
+body:has(.hero__lead) main .eyebrow,
+body:has(.hero__lead) main .hero__thought-label,
+body:has(.hero__lead) main .story-card__label,
+body:has(.hero__lead) main .livestats__label {
+  color: #1a8f8c;
+}
+
+body:has(.hero__lead) main a:not(.btn),
+body:has(.hero__lead) main .btn--ghost,
+body:has(.hero__lead) main .hero__thought strong {
+  color: #146e6c;
+}
+
+
+/* Main headings */
+body:has(.hero__lead) main h1 { color: #123f40 !important; }
+body:has(.hero__lead) main h2 { color: #163d40 !important; }
+body:has(.hero__lead) main h3 { color: #1f6b69 !important; }
+
+/* Small labels / eyebrows (brightest teal) */
+body:has(.hero__lead) main .eyebrow,
+body:has(.hero__lead) main .hero__thought-label,
+body:has(.hero__lead) main .story-card__label,
+body:has(.hero__lead) main .pause-step span,
+body:has(.hero__lead) main .livestats__label { color: #159895 !important; }
+
+/* Hero: "ScamTrana exists to make..." */
+body:has(.hero__lead) main .hero__lead { color: #1a8580 !important; font-weight: 500; }
+
+/* Hero box: "A scam does not always..." + bold line */
+body:has(.hero__lead) main .hero__thought p { color: #3f6666 !important; }
+body:has(.hero__lead) main .hero__thought strong { color: #0f6f6c !important; }
+
+/* Lead paragraphs: "Building a scam-safe nation..." intro text */
+body:has(.hero__lead) main .section__lead { color: #1f7f7c !important; }
+
+/* Normal paragraphs everywhere else */
+body:has(.hero__lead) main p,
+body:has(.hero__lead) main li,
+body:has(.hero__lead) main label { color: #4d6767; }
+
+/* Big number "01" */
+body:has(.hero__lead) main .purpose-story__number { color: #2fb3ae !important; }
+
+/* "Before you tap, take five seconds" steps */
+body:has(.hero__lead) main .pause-step h3 { color: #146e6c !important; }
+body:has(.hero__lead) main .pause-step p { color: #5a7373 !important; }
+
+/* Scam story */
+body:has(.hero__lead) main .story-card__message { color: #17706d !important; font-style: italic; }
+body:has(.hero__lead) main .story-card li { color: #3f5f5f !important; }
+body:has(.hero__lead) main .story-card__lesson { color: #0f6f6c !important; font-weight: 600; }
+
+/* Wisdom quotes */
+body:has(.hero__lead) main .wisdom-quote { color: #146e6c !important; }
+body:has(.hero__lead) main .wisdom-source { color: #5f8080 !important; }
+
+/* Links and outline buttons */
+body:has(.hero__lead) main a:not(.btn) { color: #146e6c; }
+body:has(.hero__lead) main .btn--ghost { color: #146e6c !important; }
+/* ===== Home page font colours (teal, similar to Awareness page) ===== */
+body:has(.hero__lead) main {
+  --text: #21393a;
+  --text-muted: #5a6d6d;
+}
+
+body:has(.hero__lead) main h1,
+body:has(.hero__lead) main h2,
+body:has(.hero__lead) main h3,
+body:has(.hero__lead) main h4 {
+  color: #1b3a3c;
+}
+
+body:has(.hero__lead) main .eyebrow,
+body:has(.hero__lead) main .hero__thought-label,
+body:has(.hero__lead) main .story-card__label,
+body:has(.hero__lead) main .livestats__label {
+  color: #1a8f8c;
+}
+
+body:has(.hero__lead) main a:not(.btn),
+body:has(.hero__lead) main .btn--ghost,
+body:has(.hero__lead) main .hero__thought strong {
+  color: #146e6c;
+}
+

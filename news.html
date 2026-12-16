@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>News — ScamTrana</title>
+    <meta
+      name="description"
+      content="Reporting and context on emerging fraud tactics and cyber-scam trends."
+    />
+    <meta name="theme-color" content="#fafaf9" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="polish.css"/>
+  <link rel="stylesheet" href="enhance.css"/>
+  <link rel="stylesheet" href="animations.css"/>
+  <link rel="stylesheet" href="animations-pro.css"/>
+<link rel="stylesheet" href="accessibility.css"/>
+<link rel="stylesheet" href="refine.css"/>
+<link rel="stylesheet" href="effects.css"/>
+<link rel="stylesheet" href="header-update.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a href="index.html" aria-label="ScamGuard home">
+          <img src="logo.png" alt="ScamGuard logo" class="site-logo" />
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="detector.html">Scam Detector</a></li>
+            <li><a href="alerts.html">Scam Alerts</a></li>
+            <li><a href="news.html" aria-current="page">News</a></li>
+            <li><a href="awareness.html">Awareness</a></li>
+            <li><a href="helpline.html">Helpline</a></li>
+          </ul>
+        </nav>
+       <div class="header-actions">
+  <div class="header-auth">
+    <a href="login.html" class="btn-login">Login</a>
+    <a href="signup.html" class="btn-signup">Sign up</a>
+  </div>
+  <select id="langSwitcher">
+    <option value="en">English</option>
+    <option value="hi">हिंदी</option>
+    <option value="mr">मराठी</option>
+  </select>
+  <div id="accessibilityBar"></div>
+</div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <p class="eyebrow">News</p>
+          <h1>Fraud news &amp; trends</h1>
+          <p class="section__lead">
+            Reporting and context on the scams making the rounds — what changed,
+            who is being targeted, and what it means for you.
+          </p>
+        </div>
+      </section>
+
+      <!-- Lead story + secondary list. Different rhythm from the alerts grid. -->
+      <section class="section section--alt" data-source="/api/news">
+        <div class="container">
+          <!-- =============================================================
+               LEAD STORY — TEMPLATE ONLY.
+               TODO: replace with the real featured story from /api/news
+               ============================================================= -->
+          <div id="newsLead"></div>
+          <!-- ==================== END LEAD STORY ========================= -->
+
+          <h3>More stories</h3>
+        
+            <ul class="news-list" id="newsList"></ul>
+            <!-- ================ END SECONDARY LIST ITEM =================== -->
+
+            <!-- TODO: additional list items rendered here from /api/news -->
+          
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>ScamGuard — scam awareness &amp; cyber-fraud education.</p>
+        <p>Educational information only. Always verify with official sources.</p>
+      </div>
+    </footer>
+  <script src="accessibility.js"></script>
+  <script src="animations.js"></script>
+  <script src="news.js"></script>
+      <script src="site-translate.js"></script>
+    <script src="sos-button.js"></script>
+  </body>
+</html>

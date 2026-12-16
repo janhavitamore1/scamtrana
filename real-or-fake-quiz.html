@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real or Fake? | Scam Trana</title>
+<style>
+:root{--bg:#f2f6f4;--card:#fff;--ink:#14231e;--mut:#5b6f68;--real:#1b7f5c;--fake:#c8402f;--line:#d3dfda}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a17;--card:#182622;--ink:#e8f1ee;--mut:#98aea6;--real:#3fc796;--fake:#ff7a66;--line:#2b3d37}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",sans-serif;min-height:100vh;display:flex;justify-content:center;padding:16px}
+main{width:100%;max-width:460px}
+h1{font-size:1.6rem;margin:8px 0 4px}
+p{line-height:1.5}
+.mut{color:var(--mut)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:12px 0}
+.bar i{display:block;height:100%;width:0;background:var(--real);border-radius:3px;transition:width .3s}
+.top{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mut)}
+.phone{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;margin:12px 0;min-height:190px;transition:transform .25s,opacity .25s}
+.phone .from{font-weight:bold;font-size:.85rem;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+.phone .msg{font-size:1.02rem;line-height:1.55;white-space:pre-line;word-break:break-word}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font:inherit;font-weight:bold;font-size:1.05rem;padding:16px;border:0;border-radius:14px;cursor:pointer;color:#fff}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.b-real{background:var(--real)}.b-fake{background:var(--fake)}
+.b-next,.b-plain{background:var(--ink);color:var(--bg);width:100%;margin-top:12px}
+.b-plain{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.fb{border-radius:14px;padding:14px;margin-top:4px;line-height:1.5}
+.fb.ok{background:color-mix(in srgb,var(--real) 16%,transparent);border-left:5px solid var(--real)}
+.fb.no{background:color-mix(in srgb,var(--fake) 16%,transparent);border-left:5px solid var(--fake)}
+.big{font-size:3.4rem;font-weight:bold;margin:8px 0}
+.hide{display:none}
+.swipe-hint{text-align:center;font-size:.8rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+  <section id="start">
+    <h1>Real or Fake?</h1>
+    <p class="mut">You'll see 10 messages. Some are genuine, some are scams. Decide which is which, then find out why.</p>
+    <button class="b-next" id="go" disabled>Loading messages...</button>
+    <p class="mut" id="loadErr"></p>
+  </section>
+
+  <section id="play" class="hide">
+    <div class="top"><span id="count"></span><span id="score"></span></div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="phone" id="card"><div class="from" id="from"></div><div class="msg" id="msg"></div></div>
+    <div class="swipe-hint" id="hint">Tap a button or swipe: left = Fake, right = Real</div>
+    <div class="btns" id="btns">
+      <button class="b-fake" data-a="fake">Fake</button>
+      <button class="b-real" data-a="real">Real</button>
+    </div>
+    <div id="result" class="hide">
+      <div class="fb" id="fb"></div>
+      <button class="b-next" id="next">Next message</button>
+    </div>
+  </section>
+
+  <section id="end" class="hide">
+    <h1>Your result</h1>
+    <div class="big" id="final"></div>
+    <p id="verdict"></p>
+    <button class="b-next" id="share">Share your score</button>
+    <button class="b-plain" id="again">Play again</button>
+    <p class="mut" id="shareNote"></p>
+  </section>
+</main>
+
+<script>
+let ITEMS=[]; // filled from the backend (api/quiz_items.php)
+
+const $=id=>document.getElementById(id);
+const TOTAL=10;
+let deck,i,score,locked;
+
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function show(id){["start","play","end"].forEach(s=>$(s).classList.toggle("hide",s!==id))}
+
+function start(){deck=shuffle(ITEMS).slice(0,Math.min(TOTAL,ITEMS.length));i=0;score=0;show("play");render()}
+
+function render(){
+  locked=false;const it=deck[i];
+  $("count").textContent="Message "+(i+1)+" of "+deck.length;
+  $("score").textContent="Score: "+score;
+  $("prog").style.width=(i/deck.length*100)+"%";
+  $("from").textContent=it.sender;$("msg").textContent=it.content;
+  $("btns").classList.remove("hide");$("hint").classList.remove("hide");
+  $("result").classList.add("hide");
+  $("card").style.transform="";$("card").style.opacity=1;
+}
+
+function answer(a){
+  if(locked)return;locked=true;
+  const it=deck[i],correct=(a==="fake")===!!it.is_scam;
+  if(correct)score++;
+  $("score").textContent="Score: "+score;
+  $("btns").classList.add("hide");$("hint").classList.add("hide");
+  const fb=$("fb");fb.className="fb "+(correct?"ok":"no");
+  fb.textContent=(correct?"Correct! ":"Not quite. ")+"This was "+(it.is_scam?"FAKE":"REAL")+". "+it.explanation;
+  $("result").classList.remove("hide");
+  $("next").textContent=i===deck.length-1?"See results":"Next message";
+}
+
+function finish(){
+  show("end");
+  $("final").textContent=score+" / "+deck.length;
+  const p=score/deck.length;
+  $("verdict").textContent=p>=.9?"Scam Buster! You'd spot most tricks."
+    :p>=.6?"Good instincts. Review the ones you missed and try again."
+    :"Scammers would love you to be careless. Play again and read each explanation.";
+  $("shareNote").textContent="";
+  fetch('api/save_score.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({score:score,total:deck.length})}).catch(()=>{});
+}
+
+document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>answer(b.dataset.a));
+$("go").onclick=start;
+fetch('api/quiz_items.php').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  ITEMS=d;if(!ITEMS.length)throw 0;$("go").disabled=false;$("go").textContent="Start quiz";
+}).catch(()=>{$("loadErr").textContent="Could not load messages. Is Apache and MySQL running in XAMPP?"});
+$("again").onclick=start;
+$("next").onclick=()=>{i++;i<deck.length?render():finish()};
+
+$("share").onclick=async()=>{
+  const text="I scored "+score+"/"+deck.length+" on Scam Trana's Real or Fake quiz. Can you beat me?";
+  try{
+    if(navigator.share){await navigator.share({title:"Scam Trana",text,url:location.href})}
+    else{await navigator.clipboard.writeText(text+" "+location.href);$("shareNote").textContent="Score copied. Paste it anywhere to share."}
+  }catch(e){$("shareNote").textContent="Sharing was cancelled."}
+};
+
+/* Swipe support */
+let sx=null;const card=$("card");
+card.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+card.addEventListener("touchend",e=>{
+  if(sx===null||locked)return;const dx=e.changedTouches[0].clientX-sx;sx=null;
+  if(Math.abs(dx)>70)answer(dx>0?"real":"fake");
+});
+</script>
+    <script src="site-translate.js"></script>
+    <script src="sos-button.js"></script>
+  </body>
+</html>

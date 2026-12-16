@@ -1,0 +1,133 @@
+/* ============================================================
+   SCAMTRANA — header-update.css  (FINAL, load LAST on every page)
+
+   Order in <head> on EVERY page (index, detector, alerts, news,
+   awareness, helpline):
+     index.css, polish.css, enhance.css, animations.css,
+     animations-pro.css, accessibility.css, refine.css,
+     effects.css, header-update.css   <-- last
+
+   Why last: polish.css sets the logo to 52px and the header layout.
+   This file overrides it so every page has the SAME header.
+
+   Layout:  row 1 = logo (left)  +  Login / Sign Up / language /
+                    small A- A+ buttons (right)
+            row 2 = navigation links, centred
+   ============================================================ */
+
+:root {
+  --st-teal: #159895;
+  --st-teal-dark: #0e7c7a;
+}
+
+/* ---------- Header layout (same on all pages) ---------- */
+.site-header .site-header__inner {
+  max-width: 1240px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding: 0.5rem 1.25rem;
+  height: auto;
+}
+
+/* ---------- Bigger logo (change 96px to resize) ---------- */
+.site-header .site-brand,
+.site-header .site-header__inner > a:first-child {
+  order: 1;
+  display: flex;
+  align-items: center;
+}
+.site-header .site-logo {
+  height: 96px !important;
+  max-height: none !important;
+  width: auto !important;
+  display: block;
+}
+
+/* ---------- Right side: Login / Sign Up / language / small buttons ---------- */
+.header-actions {
+  order: 2;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.header-auth { display: flex; align-items: center; gap: 0.5rem; }
+
+.header-auth a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.2rem;
+  border-radius: 999px;
+  border: 2px solid var(--st-teal);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease, transform .15s ease, box-shadow .2s ease;
+}
+.header-auth a::after { display: none !important; }   /* no nav underline on buttons */
+
+.header-auth .btn-login { background: #fff; color: var(--st-teal); }
+.header-auth .btn-signup {
+  background: var(--st-teal);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(21, 152, 149, .30);
+}
+.header-auth .btn-login:hover,
+.header-auth .btn-login:focus-visible { background: var(--st-teal); color: #fff; }
+.header-auth .btn-signup:hover,
+.header-auth .btn-signup:focus-visible {
+  background: var(--st-teal-dark);
+  border-color: var(--st-teal-dark);
+  transform: translateY(-2px);
+}
+
+#langSwitcher { min-height: 40px; padding: 0 0.6rem; border-radius: 8px; }
+
+/* Smaller dark-mode and font +/- buttons */
+#accessibilityBar,
+#accessibilityBar .scamtrana-a11y-bar { gap: 4px; padding: 2px 4px; }
+#accessibilityBar button {
+  min-height: 34px;
+  min-width: 34px;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+  border-radius: 6px;
+}
+
+/* ---------- Navigation links: second row, centred ---------- */
+.site-header .site-nav {
+  order: 3;
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+/* Hide any old Login / Sign Up links still inside the nav */
+.site-nav li:has(> a[href*="login"]),
+.site-nav li:has(> a[href*="signup"]),
+.site-nav li:has(> a[href*="register"]) { display: none !important; }
+
+/* ---------- High-contrast mode ---------- */
+body.scamtrana-high-contrast .header-auth a {
+  background: #ffd700 !important;
+  color: #000 !important;
+  border: 2px solid #fff !important;
+}
+
+/* ---------- Tablet / phone ---------- */
+@media (max-width: 980px) {
+  .site-header .site-logo { height: 72px !important; }
+  .header-actions { width: 100%; justify-content: space-between; }
+}
+@media (max-width: 520px) {
+  .site-header .site-logo { height: 60px !important; }
+  .header-auth a { padding: 0 0.85rem; font-size: 0.9rem; }
+}
